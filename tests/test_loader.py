@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.data.loader import load_data, validate_data
+from src.data.loader import load_data, validate_data, remove_outliers
 
 
 @pytest.fixture
@@ -65,3 +65,54 @@ def test_load_data_reads_none_and_na_correctly(valid_df, tmp_path):
 
     assert df.loc[0, "MasVnrType"] == "None"
     assert df["MasVnrType"].isna().sum() == 1
+
+def test_remove_outliers_drops_cheap_large_house(valid_df):
+    valid_df.loc[0, ["GrLivArea", "SalePrice"]] = [5000, 150_000]
+
+    result = remove_outliers(valid_df)
+
+    assert len(result) == 2
+    assert 1 not in result["Id"].tolist()
+    assert result.index.tolist() == [0, 1]
+
+
+def test_remove_outliers_keeps_expensive_large_house(valid_df):
+    valid_df.loc[0, ["GrLivArea", "SalePrice"]] = [5000, 700_000]
+
+    assert len(remove_outliers(valid_df)) == 3
+
+
+def test_remove_outliers_keeps_normal_houses(valid_df):
+    assert len(remove_outliers(valid_df)) == 3
+
+
+def test_remove_outliers_boundaries_are_strict(valid_df):
+    valid_df.loc[0, ["GrLivArea", "SalePrice"]] = [4000, 150_000]  # area not > 4000
+    valid_df.loc[1, ["GrLivArea", "SalePrice"]] = [5000, 300_000]  # price not < 300000
+
+    assert len(remove_outliers(valid_df)) == 3
+
+
+def test_remove_outliers_does_not_modify_input(valid_df):
+    valid_df.loc[0, ["GrLivArea", "SalePrice"]] = [5000, 150_000]
+    original = valid_df.copy()
+
+    remove_outliers(valid_df)
+
+    pd.testing.assert_frame_equal(valid_df, original)
+
+
+def test_remove_outliers_missing_column_raises(valid_df):
+    with pytest.raises(ValueError, match="Missing required columns"):
+        remove_outliers(valid_df.drop(columns=["GrLivArea"]))
+
+
+def test_remove_outliers_on_real_data_removes_exactly_two():
+    from src import config
+
+    df = load_data(config.TRAIN_PATH)
+
+    kept = remove_outliers(df)
+
+    removed = sorted(set(df["Id"]) - set(kept["Id"]))
+    assert removed == [524, 1299]

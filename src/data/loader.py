@@ -46,3 +46,21 @@ def validate_data(df, require_target=True):
             raise ValueError(f"Column '{column}' has values outside [{low}, {high}].")
 
     return df
+
+def remove_outliers(df):
+    """Drop partial sales of very large houses sold far below market value.
+
+    Rule (decision journal D-07): GrLivArea > OUTLIER_MIN_AREA and
+    SalePrice < OUTLIER_MAX_PRICE. Apply to the training file only,
+    before the train/validation split. The input is not modified.
+    """
+    required = ["GrLivArea", config.TARGET]
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
+
+    mask = (df["GrLivArea"] > config.OUTLIER_MIN_AREA) & (
+        df[config.TARGET] < config.OUTLIER_MAX_PRICE
+    )
+
+    return df.loc[~mask].reset_index(drop=True)

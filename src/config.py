@@ -25,3 +25,8 @@ NUMERIC_RANGES = {
 }
 TARGET_RANGE = (1, 10_000_000)
 REQUIRED_TEXT_COLUMNS = ["Neighborhood"]
+
+# --- Outlier rule (decision journal D-07) ---
+# Partial sales of very large houses sold far below market value.
+OUTLIER_MIN_AREA = 4000  # GrLivArea strictly above (sq ft)
+OUTLIER_MAX_PRICE = 300_000  # SalePrice strictly below
