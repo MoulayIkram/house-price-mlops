@@ -1,0 +1,22 @@
+# Structure of `src/`
+
+Each module has one responsibility. Shared constants live only in `config.py`.
+
+| Path | Responsibility | Owner | Status |
+|---|---|---|---|
+| `src/config.py` | Seed, split parameters, paths, CSV reading rules, validation schema | Ikram (ordinal tables and column lists: Wissal) | done / in progress |
+| `src/data/loader.py` | Read raw CSV with project rules, validate schema, types, ranges, duplicates | Ikram | done |
+| `src/data/split.py` | Train/validation split and cross-validation folds with the central seed | Ikram | done |
+| `src/preprocessing/numerical.py` | Numerical imputation, derived features, skew transforms (sklearn transformer) | Ikram | done |
+| `src/preprocessing/categorical.py` | Categorical fill, rare-level grouping, ordinal and one-hot encoding | Wissal | planned |
+| `src/models/` | Model training code (Linear Regression, Ridge, Random Forest) | shared | Lot 6-7 |
+| `src/evaluation/` | MAE, RMSE, R2, log-RMSE in one standard output format | shared | Lot 6 |
+| `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
+
+## Rules
+
+- The seed (`RANDOM_STATE`) is defined only in `config.py`. No other file hardcodes it.
+- Every transformation learned from data (medians, modes, rare levels) is fitted on the training set only.
+- Transformers follow the sklearn interface: `fit`, `transform`, `get_feature_names_out`.
+- A module raises an explicit error (`ValueError`, `TypeError`, `FileNotFoundError`) instead of failing silently.
+- Notebooks call `src/`. They do not duplicate its logic.
