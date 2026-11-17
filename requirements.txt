@@ -5,3 +5,12 @@ matplotlib==3.10.8
 seaborn==0.13.2
 scipy==1.17.1
 pytest==9.2.0
+
+fastapi==0.162.5
+httpx==0.28.1
+ipykernel==7.4.0
+jupyter==1.1.1
+mlflow==3.18.0
+pytest-cov==7.1.0
+ruff==0.17.5
+uvicorn==0.54.0
