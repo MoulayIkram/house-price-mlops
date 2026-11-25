@@ -1,0 +1,80 @@
+﻿variable,famille,type,signification,missing_pct,na_structurel,probleme,action_proposee
+1stFlrSF,Surfaces et pièces,numérique,First Floor square feet,0.0,False,Aucun problème relevé,Aucune
+2ndFlrSF,Surfaces et pièces,numérique,Second floor square feet,0.0,False,Aucun problème relevé,Aucune
+3SsnPorch,Extérieur et équipements,numérique,Three season porch area in square feet,0.0,False,Aucun problème relevé,Aucune
+Alley,Terrain et localisation,nominale,Type of alley access to property,93.77,True,"93,8 % de NA : pas d'allée (NA documenté)",NA → « None »
+BedroomAbvGr,Surfaces et pièces,numérique,Bedrooms above grade (does NOT include basement bedrooms),0.0,False,Aucun problème relevé,Aucune
+BldgType,Bâtiment : type et structure,nominale,Type of dwelling,0.0,False,"« 2fmCon », « Duplex », « Twnhs » absentes de la description (2FmCon, Duplx, TwnhsI)",Garder l'orthographe des données
+BsmtCond,Sous-sol,ordinale (texte),Evaluates the general condition of the basement,2.53,True,37 NA : pas de sous-sol,NA → « None »
+BsmtExposure,Sous-sol,ordinale (texte),Refers to walkout or garden level walls,2.6,True,38 NA : 37 sans sous-sol et 1 vrai manquant,« None » pour les 37 ; 1 ligne imputée par la modalité la plus fréquente du train
+BsmtFinSF1,Sous-sol,numérique,Type 1 finished square feet,0.0,False,Aucun problème relevé,Aucune
+BsmtFinSF2,Sous-sol,numérique,Type 2 finished square feet,0.0,False,Aucun problème relevé,Aucune
+BsmtFinType1,Sous-sol,ordinale (texte),Rating of basement finished area,2.53,True,37 NA : pas de sous-sol,NA → « None »
+BsmtFinType2,Sous-sol,ordinale (texte),Rating of basement finished area (if multiple types),2.6,True,38 NA : 37 sans sous-sol et 1 vrai manquant,« None » pour les 37 ; 1 ligne imputée par la modalité la plus fréquente du train
+BsmtFullBath,Sous-sol,numérique,Basement full bathrooms,0.0,False,Aucun problème relevé,Aucune
+BsmtHalfBath,Sous-sol,numérique,Basement half bathrooms,0.0,False,Aucun problème relevé,Aucune
+BsmtQual,Sous-sol,ordinale (texte),Evaluates the height of the basement,2.53,True,37 NA : pas de sous-sol (TotalBsmtSF = 0),NA → « None »
+BsmtUnfSF,Sous-sol,numérique,Unfinished square feet of basement area,0.0,False,Aucun problème relevé,Aucune
+CentralAir,Bâtiment : type et structure,nominale,Central air conditioning,0.0,False,Aucun problème relevé,Aucune
+Condition1,Terrain et localisation,nominale,Proximity to various conditions,0.0,False,Aucun problème relevé,Aucune
+Condition2,Terrain et localisation,nominale,Proximity to various conditions (if more than one is present),0.0,False,"99,0 % Norm : quasi constante",Supprimée au prétraitement
+Electrical,Bâtiment : type et structure,nominale,Electrical system,0.07,False,1 vrai manquant (NA non documenté),Imputer par la modalité la plus fréquente du train (SBrkr)
+EnclosedPorch,Extérieur et équipements,numérique,Enclosed porch area in square feet,0.0,False,Aucun problème relevé,Aucune
+ExterCond,Qualité et état,ordinale (texte),Evaluates the present condition of the material on the exterior,0.0,False,Aucun problème relevé,Aucune
+ExterQual,Qualité et état,ordinale (texte),Evaluates the quality of the material on the exterior,0.0,False,Aucun problème relevé,Aucune
+Exterior1st,Bâtiment : type et structure,nominale,Exterior covering on house,0.0,False,Aucun problème relevé,Aucune
+Exterior2nd,Bâtiment : type et structure,nominale,Exterior covering on house (if more than one material),0.0,False,"« Brk Cmn », « CmentBd », « Wd Shng » absentes de la description",Garder l'orthographe des données
+Fence,Extérieur et équipements,nominale,Fence quality,80.75,True,"80,8 % de NA : pas de clôture",NA → « None »
+FireplaceQu,Qualité et état,ordinale (texte),Fireplace quality,47.26,True,690 NA : Fireplaces = 0,NA → « None »
+Fireplaces,Surfaces et pièces,numérique,Number of fireplaces,0.0,False,Aucun problème relevé,Aucune
+Foundation,Bâtiment : type et structure,nominale,Type of foundation,0.0,False,Aucun problème relevé,Aucune
+FullBath,Surfaces et pièces,numérique,Full bathrooms above grade,0.0,False,Aucun problème relevé,Aucune
+Functional,Qualité et état,ordinale (texte),Home functionality (Assume typical unless deductions are warranted),0.0,False,Aucun problème relevé,Aucune
+GarageArea,Garage,numérique,Size of garage in square feet,0.0,False,Aucun problème relevé,Aucune
+GarageCars,Garage,numérique,Size of garage in car capacity,0.0,False,Aucun problème relevé,Aucune
+GarageCond,Garage,ordinale (texte),Garage condition,5.55,True,"81 NA : pas de garage ; modalité TA à 96 %, quasi constante",NA → « None » ; regrouper les modalités rares
+GarageFinish,Garage,ordinale (texte),Interior finish of the garage,5.55,True,81 NA : pas de garage,NA → « None »
+GarageQual,Garage,ordinale (texte),Garage quality,5.55,True,"81 NA : pas de garage ; modalité TA à 95 %, quasi constante",NA → « None » ; regrouper les modalités rares
+GarageType,Garage,nominale,Garage location,5.55,True,81 NA : pas de garage (GarageArea = 0),NA → « None »
+GarageYrBlt,Garage,numérique,Year garage was built,5.55,True,"81 NA : pas de garage, l'année n'a pas de sens",Valeur dédiée et indicateur HasGarage (Ikram)
+GrLivArea,Surfaces et pièces,numérique,Above grade (ground) living area square feet,0.0,False,"2 aberrations (Id 524 et 1299) : grande surface, prix bas, ventes New / Partial",Retirées de l'entraînement (D-07)
+HalfBath,Surfaces et pièces,numérique,Half baths above grade,0.0,False,Aucun problème relevé,Aucune
+Heating,Bâtiment : type et structure,nominale,Type of heating,0.0,False,"97,8 % GasA : quasi constante",Supprimée au prétraitement
+HeatingQC,Qualité et état,ordinale (texte),Heating quality and condition,0.0,False,Aucun problème relevé,Aucune
+HouseStyle,Bâtiment : type et structure,nominale,Style of dwelling,0.0,False,Aucun problème relevé,Aucune
+KitchenAbvGr,Surfaces et pièces,numérique,Kitchens above grade,0.0,False,Aucun problème relevé,Aucune
+KitchenQual,Qualité et état,ordinale (texte),Kitchen quality,0.0,False,Aucun problème relevé,Aucune
+LandContour,Terrain et localisation,nominale,Flatness of the property,0.0,False,Aucun problème relevé,Aucune
+LandSlope,Terrain et localisation,ordinale (texte),Slope of property,0.0,False,Aucun problème relevé,Aucune
+LotArea,Terrain et localisation,numérique,Lot size in square feet,0.0,False,Aucun problème relevé,Aucune
+LotConfig,Terrain et localisation,nominale,Lot configuration,0.0,False,Aucun problème relevé,Aucune
+LotFrontage,Terrain et localisation,numérique,Linear feet of street connected to property,17.74,False,"259 NA (17,7 %) : vrai manquant, longueur non relevée","Médiane du quartier, calculée sur le train (Ikram)"
+LotShape,Terrain et localisation,ordinale (texte),General shape of property,0.0,False,Aucun problème relevé,Aucune
+LowQualFinSF,Surfaces et pièces,numérique,Low quality finished square feet (all floors),0.0,False,Aucun problème relevé,Aucune
+MSSubClass,Bâtiment : type et structure,nominale,Identifies the type of dwelling involved in the sale.,0.0,False,Code de catégorie stocké comme un nombre,Traitée comme nominale (one-hot)
+MSZoning,Terrain et localisation,nominale,Identifies the general zoning classification of the sale.,0.0,False,Valeur « C (all) » absente de la description (qui écrit C),Garder l'orthographe des données
+MasVnrArea,Bâtiment : type et structure,numérique,Masonry veneer area in square feet,0.55,False,"8 NA, sur les mêmes lignes que MasVnrType","0 (pas de placage), cohérent avec MasVnrType = None "
+MasVnrType,Bâtiment : type et structure,nominale,Masonry veneer type,0.55,False,8 vrais manquants ; la modalité « None » est réelle (pandas la lit comme NA par défaut),Imputer par « None » ; lire le CSV avec READ_CSV_KWARGS
+MiscFeature,Extérieur et équipements,nominale,Miscellaneous feature not covered in other categories,96.3,True,"96,3 % de NA : aucun équipement divers",Supprimée au prétraitement
+MiscVal,Extérieur et équipements,numérique,$Value of miscellaneous feature,0.0,False,Aucun problème relevé,Aucune
+MoSold,Vente,numérique,Month Sold (MM),0.0,False,"Mois codé par un nombre mais traité comme une catégorie ; association nulle avec le prix (η² = 0,002)",One-hot au prétraitement
+Neighborhood,Terrain et localisation,nominale,Physical locations within Ames city limits,0.0,False,Valeur « NAmes » absente de la description (qui écrit Names),Garder l'orthographe des données
+OpenPorchSF,Extérieur et équipements,numérique,Open porch area in square feet,0.0,False,Aucun problème relevé,Aucune
+OverallCond,Qualité et état,ordinale (numérique),Rates the overall condition of the house,0.0,False,Aucun problème relevé,Aucune
+OverallQual,Qualité et état,ordinale (numérique),Rates the overall material and finish of the house,0.0,False,Aucun problème relevé,Aucune
+PavedDrive,Extérieur et équipements,ordinale (texte),Paved driveway,0.0,False,Aucun problème relevé,Aucune
+PoolArea,Extérieur et équipements,numérique,Pool area in square feet,0.0,False,Aucun problème relevé,Aucune
+PoolQC,Extérieur et équipements,ordinale (texte),Pool quality,99.52,True,"99,5 % de NA : pas de piscine (7 maisons en ont une)",Supprimée au prétraitement ; l'indicateur HasPool est conservé
+RoofMatl,Bâtiment : type et structure,nominale,Roof material,0.0,False,"98,2 % CompShg : quasi constante",Supprimée au prétraitement
+RoofStyle,Bâtiment : type et structure,nominale,Type of roof,0.0,False,Aucun problème relevé,Aucune
+SaleCondition,Vente,nominale,Condition of sale,0.0,False,Aucun problème relevé,Aucune
+SaleType,Vente,nominale,Type of sale,0.0,False,Aucun problème relevé,Aucune
+ScreenPorch,Extérieur et équipements,numérique,Screen porch area in square feet,0.0,False,Aucun problème relevé,Aucune
+Street,Terrain et localisation,nominale,Type of road access to property,0.0,False,"99,6 % Pave : quasi constante",Supprimée au prétraitement
+TotRmsAbvGrd,Surfaces et pièces,numérique,Total rooms above grade (does not include bathrooms),0.0,False,Aucun problème relevé,Aucune
+TotalBsmtSF,Sous-sol,numérique,Total square feet of basement area,0.0,False,Aucun problème relevé,Aucune
+Utilities,Terrain et localisation,nominale,Type of utilities available,0.0,False,"99,9 % AllPub : quasi constante",Supprimée au prétraitement
+WoodDeckSF,Extérieur et équipements,numérique,Wood deck area in square feet,0.0,False,Aucun problème relevé,Aucune
+YearBuilt,Bâtiment : type et structure,numérique,Original construction date,0.0,False,Aucun problème relevé,Aucune
+YearRemodAdd,Bâtiment : type et structure,numérique,Remodel date (same as construction date if no remodeling or additions),0.0,False,1 ligne (Id 524) : rénovation (2008) postérieure à la vente (2007),Alerte de cohérence des dates (règle R9)
+YrSold,Vente,numérique,Year Sold (YYYY),0.0,False,Aucun problème relevé,Aucune

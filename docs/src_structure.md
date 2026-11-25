@@ -8,10 +8,11 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `src/data/loader.py` | Read raw CSV with project rules, validate schema, types, ranges, duplicates | Ikram | done |
 | `src/data/split.py` | Train/validation split and cross-validation folds with the central seed | Ikram | done |
 | `src/preprocessing/numerical.py` | Numerical imputation, derived features, skew transforms (sklearn transformer) | Ikram | done |
-| `src/preprocessing/categorical.py` | Categorical fill, rare-level grouping, ordinal and one-hot encoding | Wissal | planned |
+| `src/preprocessing/categorical.py` | Categorical fill, rare-level grouping, ordinal and one-hot encoding | Wissal | done |
 |`src/preprocessing/derived.py` | Derived variables (stateless transformer)	| Ikram	| done |
 | `src/models/` | Model training code (Linear Regression, Ridge, Random Forest) | shared | Lot 6-7 |
 | `src/evaluation/metrics.py` |	MAE, RMSE, R2, log-RMSE in one standard format	| Ikram	| done |
+| `src/evaluation/cv.py` | Cross-validation with the central folds and the standard metrics, shared by all models | Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules
@@ -21,3 +22,4 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 - Transformers follow the sklearn interface: `fit`, `transform`, `get_feature_names_out`.
 - A module raises an explicit error (`ValueError`, `TypeError`, `FileNotFoundError`) instead of failing silently.
 - Notebooks call `src/`. They do not duplicate its logic.
+- Code is checked and formatted with ruff (`ruff.toml`).

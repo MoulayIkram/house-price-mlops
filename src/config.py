@@ -30,3 +30,117 @@ REQUIRED_TEXT_COLUMNS = ["Neighborhood"]
 # Partial sales of very large houses sold far below market value.
 OUTLIER_MIN_AREA = 4000  # GrLivArea strictly above (sq ft)
 OUTLIER_MAX_PRICE = 300_000  # SalePrice strictly below
+# --- Categorical preprocessing (decisions D-10 to D-12) ---
+NONE_LABEL = "None"  # a feature that does not exist (house without garage, ...)
+OTHER_LABEL = "Other"  # rare levels grouped together
+RARE_MIN_SHARE = 0.01  # levels below 1 % of the training rows are grouped
+
+# Almost constant columns (main level above 95 %): removed.
+DROP_COLUMNS = [
+    "Street",
+    "Utilities",
+    "PoolQC",
+    "MiscFeature",
+    "Heating",
+    "RoofMatl",
+    "Condition2",
+]
+
+# NA means "feature does not exist" for these columns (see data_description.txt).
+STRUCTURAL_NONE_COLUMNS = [
+    "Alley",
+    "Fence",
+    "BsmtQual",
+    "BsmtCond",
+    "BsmtFinType1",
+    "FireplaceQu",
+    "GarageType",
+    "GarageFinish",
+    "GarageQual",
+    "GarageCond",
+]
+# NA means "no basement" only when BsmtQual is also missing; otherwise it is
+# a real missing value (one row each) filled with the training mode.
+BASEMENT_CHECKED_COLUMNS = ["BsmtExposure", "BsmtFinType2"]
+MODE_FILLED_COLUMNS = ["Electrical"]  # one real missing value
+NONE_FILLED_COLUMNS = ["MasVnrType"]  # 8 missing values, same rows as MasVnrArea
+
+# One ordinal table per scale (higher number = better / more).
+QUALITY_SCALE = {NONE_LABEL: 0, "Po": 1, "Fa": 2, "TA": 3, "Gd": 4, "Ex": 5}
+BSMT_FINISH_SCALE = {
+    NONE_LABEL: 0,
+    "Unf": 1,
+    "LwQ": 2,
+    "Rec": 3,
+    "BLQ": 4,
+    "ALQ": 5,
+    "GLQ": 6,
+}
+ORDINAL_MAPS = {
+    "ExterQual": QUALITY_SCALE,
+    "ExterCond": QUALITY_SCALE,
+    "HeatingQC": QUALITY_SCALE,
+    "KitchenQual": QUALITY_SCALE,
+    "BsmtQual": QUALITY_SCALE,
+    "BsmtCond": QUALITY_SCALE,
+    "FireplaceQu": QUALITY_SCALE,
+    "GarageQual": QUALITY_SCALE,
+    "GarageCond": QUALITY_SCALE,
+    "BsmtExposure": {NONE_LABEL: 0, "No": 1, "Mn": 2, "Av": 3, "Gd": 4},
+    "BsmtFinType1": BSMT_FINISH_SCALE,
+    "BsmtFinType2": BSMT_FINISH_SCALE,
+    "GarageFinish": {NONE_LABEL: 0, "Unf": 1, "RFn": 2, "Fin": 3},
+    "LotShape": {"IR3": 0, "IR2": 1, "IR1": 2, "Reg": 3},
+    "LandSlope": {"Gtl": 0, "Mod": 1, "Sev": 2},
+    "PavedDrive": {"N": 0, "P": 1, "Y": 2},
+    "Functional": {
+        "Sal": 0,
+        "Sev": 1,
+        "Maj2": 2,
+        "Maj1": 3,
+        "Mod": 4,
+        "Min2": 5,
+        "Min1": 6,
+        "Typ": 7,
+    },
+    "CentralAir": {"N": 0, "Y": 1},
+}
+
+# Levels below RARE_MIN_SHARE are grouped into OTHER_LABEL for these columns.
+RARE_GROUPED_COLUMNS = [
+    "Electrical",
+    "RoofStyle",
+    "Foundation",
+    "HouseStyle",
+    "SaleCondition",
+    "SaleType",
+    "Condition1",
+    "Exterior1st",
+    "Exterior2nd",
+    "MSSubClass",
+]
+
+# One-hot encoded columns (MSSubClass and MoSold are numbers used as codes).
+NOMINAL_COLUMNS = [
+    "Alley",
+    "Fence",
+    "MasVnrType",
+    "GarageType",
+    "Electrical",
+    "LandContour",
+    "BldgType",
+    "MSZoning",
+    "LotConfig",
+    "RoofStyle",
+    "Foundation",
+    "HouseStyle",
+    "SaleCondition",
+    "SaleType",
+    "Condition1",
+    "Exterior1st",
+    "Exterior2nd",
+    "Neighborhood",
+    "MSSubClass",
+    "MoSold",
+]
+CODE_COLUMNS = ["MSSubClass", "MoSold"]  # numeric codes treated as categories
