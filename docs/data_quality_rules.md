@@ -12,6 +12,7 @@ La quality gate vérifie les données avant l'entraînement ou la prédiction. E
 | R6 | Taux de manquants | Comparé à la fiche qualité (par ex. LotFrontage 17,7 %) : alerte si l'écart dépasse 10 points | Alerte, rejet au-delà d'un seuil à fixer |
 | R7 | Doublons | Aucun doublon sur Id | Rejet |
 | R8 | Cible (entraînement) | SalePrice présent et strictement positif | Rejet |
+| R9 | Cohérence des dates | YearBuilt ≤ YrSold et YearRemodAdd ≤ YrSold | Alerte (1 cas connu dans train.csv : Id 524) |
 
 ## Cas de démonstration prévus
 - Cas nominal : train.csv est accepté.
