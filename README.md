@@ -1,45 +1,196 @@
-# House Prices — MLOps Project
+# House Prices – MLOps Project
 
-## Overview
-This project aims to develop and deploy a machine learning solution to predict house sale prices using the Kaggle *House Prices — Advanced Regression Techniques* dataset.
+## 1. Project Overview
 
-The project covers the end-to-end MLOps lifecycle, including data preparation, exploratory data analysis, feature engineering, model training and evaluation, experiment tracking, model registry, API development, containerization, CI/CD, and monitoring.
+This project aims to develop an end-to-end MLOps solution for predicting residential house sale prices using the Kaggle **House Prices – Advanced Regression Techniques** dataset.
 
-## Objective
-Predict the sale price of residential properties (`SalePrice`) using the available housing features.
+The project covers the main stages of the machine learning lifecycle:
 
-## Dataset
-- **Source:** Kaggle — House Prices: Advanced Regression Techniques
+- Data understanding and exploratory data analysis.
+- Data preprocessing and feature engineering.
+- Model training and evaluation.
+- Experiment tracking and model management.
+- API development and deployment.
+- Containerization and CI/CD.
+- Model monitoring and drift detection.
+
+## 2. Objective
+
+Predict the sale price of residential properties using housing characteristics.
+
 - **Target variable:** `SalePrice`
-- **Data directory:** `data/raw/`
-- **Dataset link:** [Kaggle Competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+- **Dataset:** House Prices – Advanced Regression Techniques
+- **Platform:** Kaggle
 
-## Project Structure
+Dataset: https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques
+
+## 3. Repository Structure
+
 ```text
-data/
-  raw/
-  processed/
-notebooks/
-src/
-tests/
-models/
-requirements.txt
-README.md
+house-price-mlops/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── docs/
+├── notebooks/
+├── src/
+│   ├── config.py
+│   ├── data/
+│   ├── evaluation/
+│   └── preprocessing/
+├── tests/
+├── models/
+├── requirements.txt
+├── pytest.ini
+├── ruff.toml
+└── README.md
 ```
 
-## Technology Stack
+### Main directories
+
+- `data/raw/`: Original Kaggle datasets.
+- `data/processed/`: Processed datasets and intermediate outputs.
+- `docs/`: Project documentation, data-quality decisions and experiment results.
+- `notebooks/`: Exploratory analysis, preprocessing and modeling experiments.
+- `src/`: Reusable Python modules.
+- `tests/`: Automated unit and integration tests.
+- `models/`: Saved model artifacts.
+
+## 4. Installation and Environment Setup
+
+### Prerequisites
+
+- Python compatible with the pinned dependencies.
+- Git.
+- Jupyter Notebook or JupyterLab.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/MoulayIkram/house-price-mlops.git
+cd house-price-mlops
+```
+
+### Create a virtual environment
+
+Windows:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Linux / macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## 5. Dataset Setup
+
+Download the competition datasets from Kaggle:
+
+- `train.csv`
+- `test.csv`
+- `data_description.txt`
+
+Place them in:
+
+```text
+data/raw/
+```
+
+The raw datasets are excluded from Git through `.gitignore`.
+
+The project centralizes dataset paths and CSV-reading rules in `src/config.py`.
+
+In particular, only the literal `NA` is interpreted as a missing value. The category `None` must be preserved because it represents a valid category in this dataset.
+
+## 6. Running the Project
+
+### Launch Jupyter
+
+```bash
+jupyter notebook
+```
+
+The notebooks are organized around data understanding, EDA, preprocessing and modeling.
+
+### Run automated tests
+
+From the repository root:
+
+```bash
+python -m pytest -v
+```
+
+### Run Ruff checks
+
+```bash
+ruff check .
+ruff format --check .
+```
+
+To automatically format Python files:
+
+```bash
+ruff format .
+```
+
+## 7. Reproducibility
+
+The project uses centralized configuration in `src/config.py`.
+
+Important settings include:
+
+- Random seed: `42`.
+- Training/validation split: 80/20.
+- Cross-validation: 5 folds.
+- Dataset paths and CSV-reading configuration.
+
+Preprocessing statistics are learned from training data and reused during validation and prediction to avoid data leakage.
+
+Model comparisons use a shared evaluation protocol.
+
+## 8. Evaluation
+
+The project uses regression metrics including:
+
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- Coefficient of determination (R²).
+- RMSE on logarithmic house prices.
+
+The logarithmic RMSE is an important evaluation metric because the competition evaluates predictions using RMSLE.
+
+## 9. Technology Stack
+
 - Python
 - pandas and NumPy
 - scikit-learn
+- Matplotlib and Seaborn
+- Jupyter
+- pytest
+- Ruff
 - MLflow
 - FastAPI
 - Docker
 - GitHub Actions
 
-*Additional tools and versions will be documented as the project evolves.*
+## 10. Project Contributors
 
-## Evaluation
-Models will be evaluated using regression metrics, including MAE, RMSE, and $R^2$. Cross-validation and a separate validation set will be used to support model selection and reduce overfitting.
+This project is developed collaboratively as part of a software engineering and MLOps academic project.
 
-## Reproducibility
-The project will use a controlled Python environment, version control, automated tests, and documented experiment configurations.
+All significant implementation decisions, preprocessing choices and evaluation results are documented in `docs/`.
+
+---
+
+**Project status:** Model development and evaluation are in progress. Deployment and operational MLOps components are planned in subsequent stages.

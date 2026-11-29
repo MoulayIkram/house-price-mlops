@@ -20,3 +20,25 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 | D-14 | 2026-11-22 | Le prétraitement catégoriel est un composant scikit-learn unique (CategoricalPreprocessor), dont toutes les tables viennent de src/config.py. | Apprentissage sur le train seulement, mêmes colonnes à l'entraînement et à la prédiction, une seule définition des échelles. Il reproduit exactement le notebook 04b d'origine (mêmes 207 colonnes, mêmes valeurs). | src/preprocessing/categorical.py, tests/test_categorical.py (23 tests) | Wissal |
 | D-15 | 2026-11-22 | Tous les modèles sont comparés avec les mêmes plis, la même graine et les mêmes métriques, grâce à src/evaluation/cv.py. | Comparaison équitable, et une seule implémentation au lieu d'une copie par notebook. | src/evaluation/cv.py, tests/test_cv.py | Wissal |
 | D-16 | 2026-11-22 | Pour Ridge, les variables sont standardisées dans le pipeline (apprentissage sur chaque pli d'entraînement). Alpha est choisi par validation croisée seulement : 13 valeurs de 0,001 à 1000, puis 9 valeurs resserrées, soit alpha = 173,2. La validation n'est consultée qu'ensuite. | La régularisation dépend de l'échelle des variables. Choisir alpha sur la validation rendrait son score trop optimiste. | notebooks/05b_ridge_regularization.ipynb, docs/model_comparison.md | Wissal |
+## D-17 – Derived features
+
+**Decision:** Introduce the following engineered features:
+
+- `TotalSF`: Total living area, combining basement, first-floor and second-floor areas.
+- `HouseAge`: Difference between the sale year and construction year.
+- `RemodAge`: Difference between the sale year and remodeling year.
+- `TotalBath`: Total bathrooms, counting half bathrooms as 0.5.
+- `TotalPorchSF`: Sum of porch areas.
+- `HasFireplace`: Indicates fireplace presence.
+- `HasBasement`: Indicates basement presence.
+- `IsRemodeled`: Indicates whether remodeling occurred.
+- `IsNew`: Indicates a new property according to the project definition.
+
+**Additional decisions:**
+- Negative ages are clipped to zero.
+- `HasBasement` and `IsRemodeled` remain provisional features.
+- Their usefulness will be reassessed during model evaluation.
+
+**Evidence:** Derived-feature preprocessing module, preprocessing notebook and feature evaluation results.
+
+**Responsible:** Ikram and Wissal.
