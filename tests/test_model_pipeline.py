@@ -1,4 +1,3 @@
-
 import numpy as np
 import pytest
 
@@ -6,7 +5,7 @@ from src import config
 from src.data.loader import load_data, remove_outliers
 from src.data.split import split_data
 from src.evaluation.metrics import evaluate
-from src.models.pipeline import build_pipeline, save_pipeline, load_pipeline
+from src.models.pipeline import build_pipeline, load_pipeline, save_pipeline
 
 
 @pytest.fixture(scope="module")
@@ -72,7 +71,6 @@ def test_prediction_is_deterministic(trained_pipeline):
     np.testing.assert_array_equal(first, second)
 
 
-
 def test_performance_non_regression(trained_pipeline):
     model, _, X_val, y_val = trained_pipeline
 
@@ -82,4 +80,3 @@ def test_performance_non_regression(trained_pipeline):
     # Baseline performance: RMSE ≈ 20,934 and log-RMSE ≈ 0.1282
     assert metrics["rmse"] < 21500
     assert metrics["rmse_log"] < 0.15
-

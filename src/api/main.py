@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from functools import lru_cache
 
@@ -8,8 +7,6 @@ from fastapi import FastAPI, HTTPException
 from mlflow import MlflowClient
 
 from src.api.schemas import HouseInput
-
-from pathlib import Path
 from src.config import PROJECT_ROOT
 
 MLFLOW_DB = PROJECT_ROOT / "mlflow.db"
@@ -27,13 +24,9 @@ def get_model():
     mlflow.set_registry_uri(MLFLOW_URI)
 
     client = MlflowClient()
-    model_version = client.get_model_version_by_alias(
-        MODEL_NAME, MODEL_ALIAS
-    ).version
+    model_version = client.get_model_version_by_alias(MODEL_NAME, MODEL_ALIAS).version
 
-    model = mlflow.sklearn.load_model(
-        f"models:/{MODEL_NAME}@{MODEL_ALIAS}"
-    )
+    model = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@{MODEL_ALIAS}")
 
     return model, str(model_version)
 
@@ -58,6 +51,5 @@ def predict(house: HouseInput):
 
     except Exception as exc:
         raise HTTPException(
-           status_code=503,
-           detail="Prediction model is unavailable."
+            status_code=503, detail="Prediction model is unavailable."
         ) from exc

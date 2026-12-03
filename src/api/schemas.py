@@ -1,8 +1,7 @@
+from typing import Literal
 
 import pandas as pd
-
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Literal
 
 
 class HouseInput(BaseModel):
@@ -51,9 +50,13 @@ class HouseInput(BaseModel):
     BsmtQual: Literal["None", "Po", "Fa", "TA", "Gd", "Ex"] | None = "Gd"
     BsmtCond: Literal["None", "Po", "Fa", "TA", "Gd", "Ex"] | None = "TA"
     BsmtExposure: Literal["None", "No", "Mn", "Av", "Gd"] | None = "No"
-    BsmtFinType1: Literal["None", "Unf", "LwQ", "Rec", "BLQ", "ALQ", "GLQ"] | None = "GLQ"
+    BsmtFinType1: Literal["None", "Unf", "LwQ", "Rec", "BLQ", "ALQ", "GLQ"] | None = (
+        "GLQ"
+    )
     BsmtFinSF1: float = Field(default=706, ge=0)
-    BsmtFinType2: Literal["None", "Unf", "LwQ", "Rec", "BLQ", "ALQ", "GLQ"] | None = "Unf"
+    BsmtFinType2: Literal["None", "Unf", "LwQ", "Rec", "BLQ", "ALQ", "GLQ"] | None = (
+        "Unf"
+    )
     BsmtFinSF2: float = Field(default=0, ge=0)
     BsmtUnfSF: float = Field(default=150, ge=0)
     TotalBsmtSF: float = Field(default=856, ge=0)
@@ -76,10 +79,9 @@ class HouseInput(BaseModel):
     KitchenAbvGr: int = Field(default=1, ge=0)
     KitchenQual: Literal["Ex", "Gd", "TA", "Fa"] = "Gd"
     TotRmsAbvGrd: int = Field(default=8, ge=1)
-    Functional: Literal[
-        "Sal", "Sev", "Maj2", "Maj1",
-        "Mod", "Min2", "Min1", "Typ"
-    ] = "Typ"
+    Functional: Literal["Sal", "Sev", "Maj2", "Maj1", "Mod", "Min2", "Min1", "Typ"] = (
+        "Typ"
+    )
 
     # Fireplace
     Fireplaces: int = Field(default=0, ge=0)

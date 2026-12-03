@@ -32,6 +32,7 @@ mlartifacts/
 .idea/
 .DS_Store
 Thumbs.db
+.coverage
 
 
 mlflow.db

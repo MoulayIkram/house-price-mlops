@@ -47,6 +47,7 @@ def validate_data(df, require_target=True):
 
     return df
 
+
 def remove_outliers(df):
     """Drop partial sales of very large houses sold far below market value.
 

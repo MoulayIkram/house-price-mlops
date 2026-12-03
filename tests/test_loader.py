@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.data.loader import load_data, validate_data, remove_outliers
+from src.data.loader import load_data, remove_outliers, validate_data
 
 
 @pytest.fixture
@@ -65,6 +65,7 @@ def test_load_data_reads_none_and_na_correctly(valid_df, tmp_path):
 
     assert df.loc[0, "MasVnrType"] == "None"
     assert df["MasVnrType"].isna().sum() == 1
+
 
 def test_remove_outliers_drops_cheap_large_house(valid_df):
     valid_df.loc[0, ["GrLivArea", "SalePrice"]] = [5000, 150_000]

@@ -1,4 +1,3 @@
-
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
@@ -29,9 +28,7 @@ class FakeModel:
 
 @pytest.fixture
 def mock_model(monkeypatch):
-    monkeypatch.setattr(
-        api, "get_model", lambda: (FakeModel(), "1")
-    )
+    monkeypatch.setattr(api, "get_model", lambda: (FakeModel(), "1"))
 
 
 def test_valid_prediction(mock_model):
