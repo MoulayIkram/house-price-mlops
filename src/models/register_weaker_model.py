@@ -1,7 +1,6 @@
 import mlflow
 import mlflow.sklearn
 import numpy as np
-
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 from sklearn.dummy import DummyRegressor
@@ -21,18 +20,14 @@ client = MlflowClient()
 model_name = "HousePricesRegression"
 
 # Remember the current champion version
-champion_before = client.get_model_version_by_alias(
-    model_name, "champion"
-).version
+champion_before = client.get_model_version_by_alias(model_name, "champion").version
 
 # Load and prepare data
 df = remove_outliers(load_data(config.TRAIN_PATH))
 X_train, X_val, y_train, y_val = split_data(df)
 
 # Train deliberately weaker model
-model = build_pipeline(
-    estimator=DummyRegressor(strategy="mean")
-)
+model = build_pipeline(estimator=DummyRegressor(strategy="mean"))
 model.fit(X_train, y_train)
 
 predictions = model.predict(X_val)
@@ -75,9 +70,7 @@ client.update_model_version(
 )
 
 # Verify champion alias was not changed
-champion_after = client.get_model_version_by_alias(
-    model_name, "champion"
-).version
+champion_after = client.get_model_version_by_alias(model_name, "champion").version
 
 print("Registered weaker version:", version)
 print("Run ID:", run.info.run_id)

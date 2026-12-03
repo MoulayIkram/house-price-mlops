@@ -1,6 +1,6 @@
 from pathlib import Path
 
-RANDOM_STATE = 42          # the ONLY place the seed is defined
+RANDOM_STATE = 42  # the ONLY place the seed is defined
 TEST_SIZE = 0.2
 CV_FOLDS = 5
 

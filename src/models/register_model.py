@@ -1,8 +1,5 @@
-
 import mlflow
 import mlflow.sklearn
-import pandas as pd
-
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 
@@ -32,27 +29,30 @@ predictions = model.predict(input_example)
 signature = infer_signature(input_example, predictions)
 
 with mlflow.start_run(run_name="Linear Regression Champion Registration") as run:
+    mlflow.log_params(
+        {
+            "model_name": "Linear Regression",
+            "target_transform": "log1p",
+            "source_run_id": "7e6036d43eb34c01bb9d67e82e6ad636",
+        }
+    )
 
-    mlflow.log_params({
-        "model_name": "Linear Regression",
-        "target_transform": "log1p",
-        "source_run_id": "7e6036d43eb34c01bb9d67e82e6ad636",
-    })
-
-    mlflow.log_metrics({
-        "validation_rmse": 20933.8939,
-        "validation_mae": 14572.4388,
-        "validation_r2": 0.92066,
-        "validation_rmse_log": 0.12816,
-    })
+    mlflow.log_metrics(
+        {
+            "validation_rmse": 20933.8939,
+            "validation_mae": 14572.4388,
+            "validation_r2": 0.92066,
+            "validation_rmse_log": 0.12816,
+        }
+    )
 
     model_info = mlflow.sklearn.log_model(
-    sk_model=model,
-    name="model",
-    signature=signature,
-    input_example=input_example,
-    registered_model_name="HousePricesRegression",
-    serialization_format="cloudpickle",
+        sk_model=model,
+        name="model",
+        signature=signature,
+        input_example=input_example,
+        registered_model_name="HousePricesRegression",
+        serialization_format="cloudpickle",
     )
 
     print("Registered model:", model_info.model_uri)

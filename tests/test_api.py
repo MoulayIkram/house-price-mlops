@@ -1,10 +1,8 @@
-
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
 import src.api.main as api
-from src.api.main import get_model
 from src.api.schemas import HouseInput
 
 client = TestClient(api.app)
@@ -29,9 +27,9 @@ class FakeModel:
 
 @pytest.fixture
 def mock_model(monkeypatch):
-    monkeypatch.setattr(
-        api, "get_model", lambda: (FakeModel(), "1")
-    )
+    fake_model = FakeModel()
+    monkeypatch.setattr(api, "get_model", lambda: (fake_model, "1"))
+    return fake_model
 
 
 def test_valid_prediction(mock_model):
@@ -79,17 +77,16 @@ def test_model_unavailable(monkeypatch):
     assert response.status_code == 503
 
 
-def test_prediction_consistency():
-    model, version = get_model()
-
+def test_prediction_consistency(mock_model):
     payload = HouseInput(**VALID_PAYLOAD)
     features = payload.to_dataframe()
-    features = features.reindex(columns=model.feature_names_in_)
 
-    expected = float(model.predict(features)[0])
+    features = features.reindex(columns=mock_model.feature_names_in_)
+
+    expected = float(mock_model.predict(features)[0])
 
     response = client.post("/predict", json=VALID_PAYLOAD)
 
     assert response.status_code == 200
     assert response.json()["estimated_price"] == round(expected, 2)
-    assert response.json()["model_version"] == str(version)
+    assert response.json()["model_version"] == "1"

@@ -18,7 +18,5 @@ def evaluate(y_true, y_pred):
         "mae": float(mean_absolute_error(y_true, y_pred)),
         "rmse": float(np.sqrt(mean_squared_error(y_true, y_pred))),
         "r2": float(r2_score(y_true, y_pred)),
-        "rmse_log": float(
-            np.sqrt(mean_squared_error(np.log(y_true), np.log(y_pred)))
-        ),
+        "rmse_log": float(np.sqrt(mean_squared_error(np.log(y_true), np.log(y_pred)))),
     }

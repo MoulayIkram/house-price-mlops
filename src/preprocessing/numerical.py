@@ -1,7 +1,5 @@
-
 import numpy as np
 import pandas as pd
-
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.utils.validation import check_is_fitted
 
@@ -40,9 +38,7 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         self._check_columns(X)
 
         # LotFrontage: neighborhood medians
-        self.neighborhood_medians_ = (
-            X.groupby("Neighborhood")["LotFrontage"].median()
-        )
+        self.neighborhood_medians_ = X.groupby("Neighborhood")["LotFrontage"].median()
 
         self.global_lotfrontage_median_ = X["LotFrontage"].median()
 
@@ -52,9 +48,7 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         # GarageYrBlt: median among houses with a garage
         has_garage = X["GarageCars"] > 0
 
-        self.garage_year_median_ = X.loc[
-            has_garage, "GarageYrBlt"
-        ].median()
+        self.garage_year_median_ = X.loc[has_garage, "GarageYrBlt"].median()
 
         if pd.isna(self.garage_year_median_):
             raise ValueError(
@@ -89,17 +83,13 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
             X["Neighborhood"].map(self.neighborhood_medians_)
         )
 
-        X["LotFrontage"] = X["LotFrontage"].fillna(
-            self.global_lotfrontage_median_
-        )
+        X["LotFrontage"] = X["LotFrontage"].fillna(self.global_lotfrontage_median_)
 
         # 2. Garage presence feature
         X["HasGarage"] = (X["GarageCars"] > 0).astype(int)
 
         # 3. GarageYrBlt imputation
-        X["GarageYrBlt"] = X["GarageYrBlt"].fillna(
-            self.garage_year_median_
-        )
+        X["GarageYrBlt"] = X["GarageYrBlt"].fillna(self.garage_year_median_)
 
         # 4. MasVnrArea imputation (provisional decision)
         X["MasVnrArea"] = X["MasVnrArea"].fillna(0)
@@ -123,12 +113,8 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         """Ensure that all required input columns are available."""
 
         missing_columns = [
-            column
-            for column in self.REQUIRED_COLUMNS
-            if column not in X.columns
+            column for column in self.REQUIRED_COLUMNS if column not in X.columns
         ]
 
         if missing_columns:
-            raise ValueError(
-                f"Missing required columns: {missing_columns}"
-            )
+            raise ValueError(f"Missing required columns: {missing_columns}")

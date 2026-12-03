@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 import pytest
@@ -8,16 +7,18 @@ from src.preprocessing.numerical import NumericalPreprocessor
 
 @pytest.fixture
 def sample_data():
-    return pd.DataFrame({
-        "Neighborhood": ["A", "A", "B", "B"],
-        "LotFrontage": [60.0, np.nan, 80.0, np.nan],
-        "GarageCars": [2, 0, 1, 0],
-        "GarageYrBlt": [2000.0, np.nan, 1990.0, np.nan],
-        "MasVnrArea": [100.0, np.nan, 50.0, 0.0],
-        "PoolArea": [0, 0, 100, 0],
-        "LotArea": [8000, 9000, 10000, 11000],
-        "OpenPorchSF": [50, 0, 100, 20],
-    })
+    return pd.DataFrame(
+        {
+            "Neighborhood": ["A", "A", "B", "B"],
+            "LotFrontage": [60.0, np.nan, 80.0, np.nan],
+            "GarageCars": [2, 0, 1, 0],
+            "GarageYrBlt": [2000.0, np.nan, 1990.0, np.nan],
+            "MasVnrArea": [100.0, np.nan, 50.0, 0.0],
+            "PoolArea": [0, 0, 100, 0],
+            "LotArea": [8000, 9000, 10000, 11000],
+            "OpenPorchSF": [50, 0, 100, 20],
+        }
+    )
 
 
 def test_imputation_removes_missing_values(sample_data):
@@ -78,6 +79,8 @@ def test_negative_values_are_rejected(sample_data):
 
     with pytest.raises(ValueError):
         preprocessor.transform(sample_data)
+
+
 def test_unseen_neighborhood_uses_global_median(sample_data):
     preprocessor = NumericalPreprocessor().fit(sample_data)
 
