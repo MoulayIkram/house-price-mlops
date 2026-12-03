@@ -32,6 +32,11 @@ jobs:
       - name: Ruff format
         run: python -m ruff format --check src tests
 
+      - name: Prepare test dataset
+        run: |
+          mkdir -p data/raw
+          cp tests/fixtures/train.csv data/raw/train.csv
+
       - name: Run tests with coverage
         run: |
           python -m pytest \
