@@ -16,6 +16,8 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `src/models/candidates.py` | The three candidate models (linear, Ridge, Random Forest), hyperparameters from `config.py` | Wissal | done |
 | `src/analysis/` | Error analysis, feature importance, seed stability, targeted adjustments (`run_analysis.py` writes `reports/model_analysis/`) | Wissal | done |
 | `src/tracking/` | MLflow conventions, artifacts, tracked runs and run comparison | Wissal | done |
+| `configs/pipeline.toml` | Paths, model choice, acceptance thresholds, MLflow options of the pipeline | Wissal | done |
+| `src/pipeline/` | Pipeline steps (prepare, train, evaluate, run all) and command line | Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules

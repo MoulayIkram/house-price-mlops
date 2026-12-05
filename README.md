@@ -33,6 +33,7 @@ house-price-mlops/
 │   └── processed/
 ├── docs/
 ├── notebooks/
+├── configs/
 ├── reports/
 ├── src/
 │   ├── config.py
@@ -41,7 +42,9 @@ house-price-mlops/
 │   ├── data/
 │   ├── evaluation/
 │   ├── models/
+│   ├── pipeline/
 │   ├── preprocessing/
+│   ├── registry/
 │   └── tracking/
 ├── tests/
 ├── models/
@@ -194,6 +197,13 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 See `docs/mlflow_procedure.md` for the conventions, the artifacts of each run and how to reproduce a run.
 
+Pipeline (prepare, train, evaluate, check thresholds, track):
+
+```bash
+python -m src.pipeline all --author <firstname>
+```
+
+Settings are in `configs/pipeline.toml`. See `docs/reproducibility.md` to run it from a clean clone.
 ## 10. Technology Stack
 
 - Python

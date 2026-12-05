@@ -65,7 +65,7 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 
 ## D-20 – Candidate model and targeted adjustments
 
-**Decision (proposed, to validate with Ikram):** Ridge is the candidate model. The blend Ridge + Random Forest and the removal of the two provisional features (D-17) are not adopted.
+**Decision :** Ridge is the candidate model. The blend Ridge + Random Forest and the removal of the two provisional features (D-17) are not adopted.
 
 **Reason:** Over 10 seeds Ridge has the best mean RMSE-log (0.1116) and the smallest spread; it beats linear regression on 9 seeds and the forest on 10. Removing the provisional features changes nothing (+0.0001). The blend gains 0.0018, chosen on the same seeds, for the cost of two models.
 
@@ -83,3 +83,22 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 
 **Responsible:** Wissal (artifacts, comparison), Ikram (naming convention to confirm).
 
+## D-22 – Pipeline configuration file
+
+**Decision:** Paths, model choice, acceptance thresholds and MLflow options are in `configs/pipeline.toml`, read and checked by `src/pipeline/settings.py`. The seed and the hyperparameters stay in `src/config.py`.
+
+**Reason:** One place for each value (D-02, D-18). A wrong configuration fails at load time with an explicit message. Thresholds come from `docs/problem_definition.md` (RMSE-log at most 0.16, MAE at most 16 300 $).
+
+**Evidence:** `configs/pipeline.toml`, `src/pipeline/`, `tests/test_pipeline.py`.
+
+**Responsible:** Wissal.
+
+## D-23 – Data versioning postponed
+
+**Decision:** No data versioning tool (DVC) for now.
+
+**Reason:** The data are one 460 KB CSV that never changes. The SHA-256 fingerprint logged in every run (tag `data_version`) shows when two people do not use the same file. To reassess if the data change or grow.
+
+**Evidence:** `src/tracking/conventions.py`, `docs/reproducibility.md`.
+
+**Responsible:** Wissal (proposal), Ikram (to confirm).
