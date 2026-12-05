@@ -33,11 +33,16 @@ house-price-mlops/
 │   └── processed/
 ├── docs/
 ├── notebooks/
+├── reports/
 ├── src/
 │   ├── config.py
+│   ├── analysis/
+│   ├── api/
 │   ├── data/
 │   ├── evaluation/
-│   └── preprocessing/
+│   ├── models/
+│   ├── preprocessing/
+│   └── tracking/
 ├── tests/
 ├── models/
 ├── requirements.txt
@@ -45,7 +50,6 @@ house-price-mlops/
 ├── ruff.toml
 └── README.md
 ```
-
 ### Main directories
 
 - `data/raw/`: Original Kaggle datasets.
@@ -55,6 +59,7 @@ house-price-mlops/
 - `src/`: Reusable Python modules.
 - `tests/`: Automated unit and integration tests.
 - `models/`: Saved model artifacts.
+- `reports/`: Generated analysis tables and figures (`model_analysis/`) and run comparisons (`tracking/`).
 
 ## 4. Installation and Environment Setup
 
@@ -171,7 +176,25 @@ The project uses regression metrics including:
 
 The logarithmic RMSE is an important evaluation metric because the competition evaluates predictions using RMSLE.
 
-## 9. Technology Stack
+## 9. Analysis and experiment tracking
+
+Model analysis (errors, feature importance, seed stability), written in `reports/model_analysis/`:
+
+```bash
+python -m src.analysis.run_analysis
+```
+
+Experiment tracking: replay the candidate models under MLflow, compare the runs, open the interface:
+
+```bash
+python -m src.tracking.run_experiments --models linear ridge random_forest --author <firstname>
+python -m src.tracking.compare
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+See `docs/mlflow_procedure.md` for the conventions, the artifacts of each run and how to reproduce a run.
+
+## 10. Technology Stack
 
 - Python
 - pandas and NumPy
@@ -185,7 +208,7 @@ The logarithmic RMSE is an important evaluation metric because the competition e
 - Docker
 - GitHub Actions
 
-## 10. Project Contributors
+## 11. Project Contributors
 
 This project is developed collaboratively as part of a software engineering and MLOps academic project.
 

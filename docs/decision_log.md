@@ -42,3 +42,44 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** Derived-feature preprocessing module, preprocessing notebook and feature evaluation results.
 
 **Responsible:** Ikram and Wissal.
+
+## D-18 – Candidate models in one place
+
+**Decision:** The three candidate models (linear regression, Ridge with alpha = 173.2, Random Forest) are built only by `src/models/candidates.py`. Their hyperparameters (`RIDGE_ALPHA`, `RF_PARAMS`) and the seeds used for stability (`STABILITY_SEEDS`) are defined in `src/config.py`.
+
+**Reason:** One definition instead of one copy per notebook; the seed stays in a single place (D-02). The pipelines reproduce the figures of `model_comparison.md` exactly (validation RMSE-log 0.1282, 0.1184 and 0.1401).
+
+**Evidence:** `src/models/candidates.py`, `tests/test_analysis.py`.
+
+**Responsible:** Wissal.
+
+## D-19 – Importance and error analysis protocol
+
+**Decision:** Permutation importance is computed on the validation set, on the 79 raw columns, with the whole pipeline and the increase of the RMSE-log as score. Impurity importance is only given for the Random Forest, on the encoded columns. Errors are analysed by price quartile, quality group and neighborhood (at least 8 houses).
+
+**Reason:** A raw column is one line, even for a categorical variable; the score is the project metric. Impurity importance cannot be compared across models.
+
+**Evidence:** `src/analysis/`, `docs/error_analysis.md`, `reports/model_analysis/`.
+
+**Responsible:** Wissal.
+
+## D-20 – Candidate model and targeted adjustments
+
+**Decision (proposed, to validate with Ikram):** Ridge is the candidate model. The blend Ridge + Random Forest and the removal of the two provisional features (D-17) are not adopted.
+
+**Reason:** Over 10 seeds Ridge has the best mean RMSE-log (0.1116) and the smallest spread; it beats linear regression on 9 seeds and the forest on 10. Removing the provisional features changes nothing (+0.0001). The blend gains 0.0018, chosen on the same seeds, for the cost of two models.
+
+**Evidence:** `docs/error_analysis.md` sections 4 to 6, `reports/model_analysis/seed_stability_summary.csv`, `reports/model_analysis/adjustments_summary.csv`.
+
+**Responsible:** Wissal (proposal), Ikram (validation).
+
+## D-21 – MLflow conventions
+
+**Decision:** One experiment ("House Prices Regression"). Run name `<model>__<stage>`. Mandatory tags `author`, `data_version` (12 first characters of the SHA-256 of `train.csv`) and `stage`. Every run logs the artifacts of the schema in `docs/mlflow_procedure.md`. Runs are ranked by mean cross-validated RMSE-log, never by the validation score. No absolute path is logged.
+
+**Reason:** Comparable and reproducible runs; the data fingerprint shows when two people do not use the same file.
+
+**Evidence:** `src/tracking/`, `docs/mlflow_procedure.md`, `tests/test_tracking.py`.
+
+**Responsible:** Wissal (artifacts, comparison), Ikram (naming convention to confirm).
+

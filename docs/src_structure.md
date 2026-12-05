@@ -13,6 +13,9 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `src/models/` | Model training code (Linear Regression, Ridge, Random Forest) | shared | Lot 6-7 |
 | `src/evaluation/metrics.py` |	MAE, RMSE, R2, log-RMSE in one standard format	| Ikram	| done |
 | `src/evaluation/cv.py` | Cross-validation with the central folds and the standard metrics, shared by all models | Wissal | done |
+| `src/models/candidates.py` | The three candidate models (linear, Ridge, Random Forest), hyperparameters from `config.py` | Wissal | done |
+| `src/analysis/` | Error analysis, feature importance, seed stability, targeted adjustments (`run_analysis.py` writes `reports/model_analysis/`) | Wissal | done |
+| `src/tracking/` | MLflow conventions, artifacts, tracked runs and run comparison | Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules
