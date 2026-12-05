@@ -144,3 +144,19 @@ NOMINAL_COLUMNS = [
     "MoSold",
 ]
 CODE_COLUMNS = ["MSSubClass", "MoSold"]  # numeric codes treated as categories
+
+# --- Candidate models (decision D-16) ---
+RIDGE_ALPHA = 173.2  # chosen by cross-validation only (notebook 05b)
+RF_PARAMS = {
+    "n_estimators": 300,
+    "max_features": 0.7,
+    "min_samples_leaf": 2,
+    "n_jobs": -1,
+}  # random_state is added by src/models/candidates.py (central seed)
+STABILITY_SEEDS = [42, 0, 1, 2, 3, 4, 5, 6, 7, 8]  # seeds used to check stability
+
+# --- Reports and experiment tracking ---
+REPORTS_DIR = PROJECT_ROOT / "reports"
+MLFLOW_TRACKING_URI = f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
+MLFLOW_EXPERIMENT = "House Prices Regression"
+PROVISIONAL_FEATURES = ["HasBasement", "IsRemodeled"]  # decision D-17: to reassess

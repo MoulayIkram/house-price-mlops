@@ -1,0 +1,4 @@
+variant,mean_rmse_log,mean_diff_vs_ridge,seeds_better,n_seeds
+ridge_without_provisional,0.1117,8e-05,5,10
+blend_ridge_0.7,0.10978,-0.00185,8,10
+blend_ridge_0.85,0.10979,-0.00183,10,10
