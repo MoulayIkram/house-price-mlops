@@ -43,3 +43,10 @@ La MAE de validation représente environ 8,6 % du prix médian de validation (16
 
 ## Mise à jour
 Ré-entraînement et promotion selon la procédure du Lot 10 ; cette fiche est à mettre à jour à chaque nouvelle version du modèle.
+
+## Historique des versions
+| Version | Date | Modèle | RMSE-log validation | MAE validation | Statut |
+|---|---|---|---|---|---|
+| (à compléter à chaque promotion) | | | | | |
+
+Procédure et règles : `docs/model_lifecycle.md`.

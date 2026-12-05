@@ -102,3 +102,23 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** `src/tracking/conventions.py`, `docs/reproducibility.md`.
 
 **Responsible:** Wissal (proposal), Ikram (to confirm).
+
+## D-24 – Validation gate and model states
+
+**Decision (proposed, to confirm with Ikram):** A version becomes the champion only if four checks pass: validation thresholds (RMSE-log at most 0.16, MAE at most 16 300 $), no degradation against the current champion, passing tests, and a model card that mentions its version. States are the tag `status` (candidate, validated, rejected, production, archived); the alias `champion` is the production version and `previous_champion` allows a roll back.
+
+**Reason:** The thresholds come from `docs/problem_definition.md` ("a new model replaces the old one only if it is not worse"). The alias `champion` is the one the API already loads.
+
+**Evidence:** `src/registry/`, `docs/model_lifecycle.md`, `tests/test_registry.py`, simulation `python -m src.registry.simulate`.
+
+**Responsible:** Wissal (gate, procedures, simulation), Ikram (states and aliases to confirm).
+
+## D-25 – Coverage threshold
+
+**Decision (proposed):** The CI keeps a minimum coverage of 75 %.
+
+**Reason:** The measured coverage is 88 %, so the threshold leaves a margin without blocking small changes. To raise later (80 %) once Docker and API tests are added.
+
+**Evidence:** `.github/workflows/ci.yml`.
+
+**Responsible:** Wissal and Ikram.

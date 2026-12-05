@@ -18,6 +18,7 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `src/tracking/` | MLflow conventions, artifacts, tracked runs and run comparison | Wissal | done |
 | `configs/pipeline.toml` | Paths, model choice, acceptance thresholds, MLflow options of the pipeline | Wissal | done |
 | `src/pipeline/` | Pipeline steps (prepare, train, evaluate, run all) and command line | Wissal | done |
+| `src/registry/` | Validation gate, promotion, roll back, life-cycle commands and simulation | Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules
