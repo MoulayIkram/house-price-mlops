@@ -19,6 +19,7 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `configs/pipeline.toml` | Paths, model choice, acceptance thresholds, MLflow options of the pipeline | Wissal | done |
 | `src/pipeline/` | Pipeline steps (prepare, train, evaluate, run all) and command line | Wissal | done |
 | `src/registry/` | Validation gate, promotion, roll back, life-cycle commands and simulation | Wissal | done |
+| `src/api/` | FastAPI application: input contract and prediction (Ikram); health, model info, error handling, JSON logs, prediction journal, settings and latency benchmark (Wissal) | Ikram + Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules

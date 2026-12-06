@@ -122,3 +122,23 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** `.github/workflows/ci.yml`.
 
 **Responsible:** Wissal and Ikram.
+
+## D-26 – API errors, structured logs and prediction journal
+
+**Decision:** The API answers with distinct codes (422 invalid or unprocessable input, 404 unknown prediction, 503 model unavailable with its reason, 500 unexpected without detail) and an `X-Request-ID` header. Logs are JSON lines with a whitelist of fields: no request content, no headers, no client address. Every prediction is appended to `logs/predictions.jsonl`; the real price is added later in `logs/actuals.jsonl` through `POST /predictions/{id}/actual`. The model, its alias and the registry address are set by environment variables.
+
+**Reason:** A client must understand what failed without receiving internal details. The journal is the data of the monitoring (error and drift). Environment variables allow one image for every environment.
+
+**Evidence:** `src/api/`, `docs/api.md`, `tests/test_api_ops.py`.
+
+**Responsible:** Wissal (Ikram: input contract and `/predict`).
+
+## D-27 – API latency objective
+
+**Decision:** Objective: 95th percentile at most 200 ms with 4 simultaneous clients, measured with `python -m src.api.benchmark`.
+
+**Reason:** About 90 % of the time of a prediction is in `model.predict`, mostly in the categorical preprocessing (pandas on one row), which is CPU-bound. The answer to a higher load is several processes (`WEB_CONCURRENCY`) on a multi-core machine, not a change of the API code.
+
+**Evidence:** `src/api/benchmark.py`, `docs/api.md`.
+
+**Responsible:** Wissal.

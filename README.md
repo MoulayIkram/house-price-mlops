@@ -204,6 +204,15 @@ python -m src.pipeline all --author <firstname>
 ```
 
 Settings are in `configs/pipeline.toml`. See `docs/reproducibility.md` to run it from a clean clone.
+
+API (health, model info, prediction, prediction journal):
+
+```bash
+uvicorn src.api.main:app --port 8000
+```
+
+See `docs/api.md` for the endpoints, the error codes and the environment variables.
+
 ## 10. Technology Stack
 
 - Python
