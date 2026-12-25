@@ -1,4 +1,4 @@
-"""MLflow conventions of the project (Lot 8).
+"""MLflow conventions of the project.
 
 * One experiment for the whole project (``config.MLFLOW_EXPERIMENT``).
 * Run name: ``<model>__<stage>`` (for example ``ridge__baseline-replay``).
@@ -34,9 +34,13 @@ def configure_mlflow(tracking_uri=None, experiment=None, artifact_root=None):
     mlflow.set_registry_uri(tracking_uri)
 
     if mlflow.get_experiment_by_name(experiment) is None:
-        mlflow.create_experiment(
-            experiment, artifact_location=Path(artifact_root).as_uri()
-        )
+        if tracking_uri.startswith(("http://", "https://")):
+            # A tracking server stores the artifacts itself (proxied upload).
+            mlflow.create_experiment(experiment)
+        else:
+            mlflow.create_experiment(
+                experiment, artifact_location=Path(artifact_root).as_uri()
+            )
     return mlflow.set_experiment(experiment)
 
 

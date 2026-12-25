@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 RANDOM_STATE = 42  # the ONLY place the seed is defined
@@ -157,6 +158,8 @@ STABILITY_SEEDS = [42, 0, 1, 2, 3, 4, 5, 6, 7, 8]  # seeds used to check stabili
 
 # --- Reports and experiment tracking ---
 REPORTS_DIR = PROJECT_ROOT / "reports"
-MLFLOW_TRACKING_URI = f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
+MLFLOW_TRACKING_URI = os.environ.get(
+    "MLFLOW_TRACKING_URI", f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
+)
 MLFLOW_EXPERIMENT = "House Prices Regression"
 PROVISIONAL_FEATURES = ["HasBasement", "IsRemodeled"]  # decision D-17: to reassess

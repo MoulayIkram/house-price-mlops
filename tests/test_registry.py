@@ -3,6 +3,7 @@ import pytest
 from mlflow import MlflowClient
 from sklearn.linear_model import LinearRegression
 
+import src.registry.__main__ as registry_cli
 from src.pipeline.settings import load_settings
 from src.registry import lifecycle
 from src.registry.__main__ import main
@@ -89,6 +90,18 @@ def test_model_card_version_check(tmp_path):
     card.write_text("- **Version du registre :** à compléter.\n", encoding="utf-8")
     assert not model_card_is_current(card, 3)
     assert not model_card_is_current(tmp_path / "missing.md", 3)
+
+
+def test_model_card_header_does_not_hide_the_version(tmp_path):
+    card = tmp_path / "card.md"
+    card.write_text(
+        "*Version du registre, date et métriques : voir le Lot 10.*\n"
+        "- **Version du registre :** 1\n",
+        encoding="utf-8",
+    )
+
+    assert model_card_is_current(card, 1)
+    assert not model_card_is_current(card, 10)
 
 
 # --- Life cycle -----------------------------------------------------------------
@@ -207,13 +220,16 @@ def test_overview_lists_status_and_aliases(registry):
     assert (row["status"], row["aliases"]) == ("production", "champion")
 
 
-def test_cli_status_validate_promote_rollback(registry, tmp_path):
+def test_cli_status_validate_promote_rollback(registry, tmp_path, monkeypatch):
     uri, client = registry
+    card = tmp_path / "model_card.md"
+    card.write_text("- **Version du registre :** 99\n", encoding="utf-8")
+    monkeypatch.setattr(registry_cli, "MODEL_CARD", card)  # not the real card
     base = ["--config", str(write_config(tmp_path)), "--tracking-uri", uri]
     first, second = register(0.13), register(0.12)
 
     assert main([*base, "validate", "--version", first, "--skip-tests"]) == 1  # card
-    # the real model card does not mention these versions: the gate blocks them
+    # the card mentions version 99 only: the gate blocks versions 1 and 2
     assert lifecycle.get_status(client, NAME, first) == lifecycle.REJECTED
     assert main([*base, "status"]) == 0
     with pytest.raises(ValueError):

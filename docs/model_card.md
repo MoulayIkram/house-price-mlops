@@ -1,11 +1,11 @@
 # Model card : prédiction du prix des maisons
 
-*Version initiale (Lot 7). Version du registre, date et métriques officielles : à compléter au Lot 10.*
+*Version initiale. La version du registre, la date et le run d'origine sont dans la section « Modèle ».*
 
 ## Modèle
 - **Modèle candidat proposé :** Ridge (alpha = 173,2), dans un pipeline unique : imputation numérique, variables dérivées, encodage catégoriel, standardisation, Ridge. La cible est transformée par log1p et les prédictions sont ramenées en dollars.
 - **Décision formelle :** en attente de la validation d'Ikram (voir `docs/error_analysis.md`, section 6).
-- **Version du registre :** à compléter. **Date :** à compléter. **Run MLflow d'origine :** à compléter.
+- **Version du registre :** 1. **Date :** 2026-12-24. **Run MLflow d'origine :** 17ad36c7f0cd4af0b0ae82cea9f8c1aa.
 - **Code :** `src/models/candidates.py` (`build_candidate("ridge")`).
 
 ## Usage prévu
@@ -47,6 +47,6 @@ Ré-entraînement et promotion selon la procédure du Lot 10 ; cette fiche est �
 ## Historique des versions
 | Version | Date | Modèle | RMSE-log validation | MAE validation | Statut |
 |---|---|---|---|---|---|
-| (à compléter à chaque promotion) | | | | | |
+| 1 | 2026-12-24 | Ridge (alpha = 173,2) | 0,1184 | 14 378 $ | production (premier champion du registre de déploiement, activé par `bootstrap`, décision D-29) |
 
 Procédure et règles : `docs/model_lifecycle.md`.

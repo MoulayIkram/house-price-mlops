@@ -14,7 +14,7 @@ from pathlib import Path
 from src.pipeline.steps import check_thresholds
 
 METRIC_PREFIX = "validation_"
-MODEL_CARD_PATTERN = re.compile(r"Version du registre[^0-9\n]*?(\d+)")
+MODEL_CARD_PATTERN = re.compile(r"\*\*Version du registre\s*:\*\*\s*(\d+)")
 
 
 @dataclass(frozen=True)

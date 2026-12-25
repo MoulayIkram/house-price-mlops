@@ -5,7 +5,7 @@ import mlflow.sklearn
 from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 
-from src.registry import lifecycle
+METRIC_PREFIX = "validation_"
 
 
 class ModelUnavailable(RuntimeError):
@@ -52,11 +52,15 @@ def describe(settings, version):
     try:
         _use_registry(settings)
         client = MlflowClient()
-        info["run_id"] = client.get_model_version(settings.model_name, version).run_id
-        info["status"] = lifecycle.get_status(client, settings.model_name, version)
-        info["validation_metrics"] = lifecycle.version_metrics(
-            client, settings.model_name, version
-        )
+        found = client.get_model_version(settings.model_name, version)
+        run = client.get_run(found.run_id)
+        info["run_id"] = found.run_id
+        info["status"] = found.tags.get("status", "candidate")
+        info["validation_metrics"] = {
+            name[len(METRIC_PREFIX) :]: value
+            for name, value in run.data.metrics.items()
+            if name.startswith(METRIC_PREFIX)
+        }
     except Exception:
         pass
     return info

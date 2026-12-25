@@ -51,6 +51,8 @@ house-price-mlops/
 ├── requirements.txt
 ├── pytest.ini
 ├── ruff.toml
+├── Dockerfile
+├── docker-compose.yml
 └── README.md
 ```
 ### Main directories
@@ -212,6 +214,15 @@ uvicorn src.api.main:app --port 8000
 ```
 
 See `docs/api.md` for the endpoints, the error codes and the environment variables.
+
+Docker deployment (MLflow registry and API):
+
+```bash
+docker compose up -d --build
+python -m src.deploy.smoke_test
+```
+
+See `docs/deployment.md` for the first start, the model update and the restart procedures.
 
 ## 10. Technology Stack
 

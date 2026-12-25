@@ -31,6 +31,9 @@ def build_parser():
         "--skip-tests", action="store_true", help="demo only: do not run pytest"
     )
     sub.add_parser("rollback", help="go back to the previous champion")
+    sub.add_parser(
+        "bootstrap", help="first deployment only: make a version the champion"
+    ).add_argument("--version", required=True)
     return parser
 
 
@@ -66,7 +69,10 @@ def main(argv=None):
         old = lifecycle.promote(client, name, args.version)
         print(f"Version {args.version} is the champion (replaced: {old}).")
         return 0
-
+    if args.command == "bootstrap":
+        lifecycle.bootstrap_champion(client, name, args.version)
+        print(f"Version {args.version} is the first champion.")
+        return 0
     restored, withdrawn = lifecycle.rollback(client, name)
     print(f"Rolled back: champion is version {restored} (withdrawn: {withdrawn}).")
     return 0

@@ -95,6 +95,21 @@ def promote(client, name, version):
     return old
 
 
+def bootstrap_champion(client, name, version):
+    """First deployment only: make a version the champion without the gate.
+
+    Refused as soon as a champion exists: every later version must go through
+    ``validate_version`` and ``promote``.
+    """
+    existing = _alias_version(client, name, CHAMPION)
+    if existing:
+        raise ValueError(
+            f"Version {existing} is already the champion: use validate and promote."
+        )
+    client.set_registered_model_alias(name, CHAMPION, str(version))
+    _set_status(client, name, version, PRODUCTION)
+
+
 def rollback(client, name):
     """Go back to the previous champion. Returns (restored, withdrawn) versions."""
     previous = _alias_version(client, name, PREVIOUS)

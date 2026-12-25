@@ -142,3 +142,33 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** `src/api/benchmark.py`, `docs/api.md`.
 
 **Responsible:** Wissal.
+
+## D-28 – Docker deployment with a registry service
+
+**Decision:** `docker-compose.yml` runs two services from one image: `mlflow` (registry, data in a named volume) and `api` (reads the alias `champion` through `MLFLOW_TRACKING_URI`). The model is not inside the image. The journal of predictions has its own volume. Settings (model, alias, log level, processes) are environment variables with defaults, in `.env.example`. Ports are bound to 127.0.0.1. There is no secret in the project.
+
+**Reason:** A model can be promoted or rolled back without rebuilding the image. Volumes keep the registry and the journal when containers are replaced. MLflow has no authentication, so it must not be reachable from the network. MLflow refuses unknown `Host` headers: `--allowed-hosts` lists the service name used by the API (tested: HTTP 403 without it).
+
+**Evidence:** `docker-compose.yml`, `Dockerfile`, `docs/deployment.md`, `src/deploy/smoke_test.py`, `tests/test_deploy.py`.
+
+**Responsible:** Wissal (composition, variables, smoke test); Ikram (Dockerfile, to confirm the changes).
+
+## D-29 – First champion and API restart
+
+**Decision:** `python -m src.registry bootstrap` makes a version the champion without the gate, only when no champion exists. Every later version goes through `validate` and `promote`. After a promotion or a roll back the API container must be restarted (`docker compose restart api`).
+
+**Reason:** In a new registry the gate has no champion to compare with and the model card cannot name a version yet. The API loads the model once at startup, for speed.
+
+**Evidence:** `src/registry/lifecycle.py` (`bootstrap_champion`), `tests/test_deploy.py`, `docs/deployment.md`.
+
+**Responsible:** Wissal.
+
+## D-30 – Changes to the Dockerfile (to validate with Ikram)
+
+**Decision (proposed):** The Dockerfile no longer copies `mlflow.db` or `notebooks/mlruns` and no longer contains a personal path. The health check calls `/health`. The folders `/app/logs` and `/mlflow-data` are created and owned by the non-root user. The `.dockerignore` excludes data, models, notebooks, tests and documentation.
+
+**Reason:** The previous Dockerfile could only be built by the person who owned `mlflow.db` (ignored by Git) and froze the model in the image, which prevents promotion and roll back without rebuilding.
+
+**Evidence:** `Dockerfile`, `.dockerignore`.
+
+**Responsible:** Wissal (proposal), Ikram (validation).
