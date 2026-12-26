@@ -1,0 +1,13 @@
+price_bracket,model,n,mae,rmse_log,bias_log
+Q1 (moins chers),linear,73,11693.274,0.1842,0.0398
+Q1 (moins chers),ridge,73,11020.4273,0.1674,0.0548
+Q1 (moins chers),random_forest,73,13407.1919,0.2139,0.0934
+Q2,linear,73,8876.5616,0.0811,-0.0093
+Q2,ridge,73,8851.3411,0.0817,-0.0096
+Q2,random_forest,73,11073.1746,0.1052,-0.0121
+Q3,linear,73,14518.3097,0.1025,0.0085
+Q3,ridge,73,14048.5444,0.0973,0.0158
+Q3,random_forest,73,12954.6874,0.0874,-0.0037
+Q4 (plus chers),linear,73,23201.6098,0.1212,-0.0385
+Q4 (plus chers),ridge,73,23591.2031,0.1093,-0.0432
+Q4 (plus chers),random_forest,73,25073.0906,0.1185,-0.0397

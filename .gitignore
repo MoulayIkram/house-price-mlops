@@ -19,6 +19,7 @@ venv/
 data/raw/*
 data/processed/*
 models/*
+logs/
 mlruns/
 mlartifacts/
 

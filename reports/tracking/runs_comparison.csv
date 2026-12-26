@@ -1,0 +1,4 @@
+rank,run_id,model,stage,author,data_version,cv_rmse_log,cv_rmse_log_std,validation_rmse_log,validation_mae,validation_rmse,validation_r2,fit_seconds
+1,1c0cc007afb546db8ef9d61c1938f1e2,ridge,baseline-replay,wissal,1e18addf81e5,0.11288,0.01517,0.11842,14377.87895,20165.95289,0.92638,0.24556
+2,97970b1eea4846edb04fffa25bef2356,linear,baseline-replay,wissal,1e18addf81e5,0.11599,0.01411,0.12816,14572.43879,20933.89394,0.92066,0.39857
+3,83883e47be76499aa07063eec0ff2a7a,random_forest,baseline-replay,wissal,1e18addf81e5,0.13297,0.01558,0.14007,15627.03613,22214.6745,0.91066,2.40071
