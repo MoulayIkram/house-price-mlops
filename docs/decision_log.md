@@ -42,3 +42,163 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** Derived-feature preprocessing module, preprocessing notebook and feature evaluation results.
 
 **Responsible:** Ikram and Wissal.
+
+## D-18 – Candidate models in one place
+
+**Decision:** The three candidate models (linear regression, Ridge with alpha = 173.2, Random Forest) are built only by `src/models/candidates.py`. Their hyperparameters (`RIDGE_ALPHA`, `RF_PARAMS`) and the seeds used for stability (`STABILITY_SEEDS`) are defined in `src/config.py`.
+
+**Reason:** One definition instead of one copy per notebook; the seed stays in a single place (D-02). The pipelines reproduce the figures of `model_comparison.md` exactly (validation RMSE-log 0.1282, 0.1184 and 0.1401).
+
+**Evidence:** `src/models/candidates.py`, `tests/test_analysis.py`.
+
+**Responsible:** Wissal.
+
+## D-19 – Importance and error analysis protocol
+
+**Decision:** Permutation importance is computed on the validation set, on the 79 raw columns, with the whole pipeline and the increase of the RMSE-log as score. Impurity importance is only given for the Random Forest, on the encoded columns. Errors are analysed by price quartile, quality group and neighborhood (at least 8 houses).
+
+**Reason:** A raw column is one line, even for a categorical variable; the score is the project metric. Impurity importance cannot be compared across models.
+
+**Evidence:** `src/analysis/`, `docs/error_analysis.md`, `reports/model_analysis/`.
+
+**Responsible:** Wissal.
+
+## D-20 – Candidate model and targeted adjustments
+
+**Decision :** Ridge is the candidate model. The blend Ridge + Random Forest and the removal of the two provisional features (D-17) are not adopted.
+
+**Reason:** Over 10 seeds Ridge has the best mean RMSE-log (0.1116) and the smallest spread; it beats linear regression on 9 seeds and the forest on 10. Removing the provisional features changes nothing (+0.0001). The blend gains 0.0018, chosen on the same seeds, for the cost of two models.
+
+**Evidence:** `docs/error_analysis.md` sections 4 to 6, `reports/model_analysis/seed_stability_summary.csv`, `reports/model_analysis/adjustments_summary.csv`.
+
+**Responsible:** Wissal (proposal), Ikram (validation).
+
+## D-21 – MLflow conventions
+
+**Decision:** One experiment ("House Prices Regression"). Run name `<model>__<stage>`. Mandatory tags `author`, `data_version` (12 first characters of the SHA-256 of `train.csv`) and `stage`. Every run logs the artifacts of the schema in `docs/mlflow_procedure.md`. Runs are ranked by mean cross-validated RMSE-log, never by the validation score. No absolute path is logged.
+
+**Reason:** Comparable and reproducible runs; the data fingerprint shows when two people do not use the same file.
+
+**Evidence:** `src/tracking/`, `docs/mlflow_procedure.md`, `tests/test_tracking.py`.
+
+**Responsible:** Wissal (artifacts, comparison), Ikram (naming convention to confirm).
+
+## D-22 – Pipeline configuration file
+
+**Decision:** Paths, model choice, acceptance thresholds and MLflow options are in `configs/pipeline.toml`, read and checked by `src/pipeline/settings.py`. The seed and the hyperparameters stay in `src/config.py`.
+
+**Reason:** One place for each value (D-02, D-18). A wrong configuration fails at load time with an explicit message. Thresholds come from `docs/problem_definition.md` (RMSE-log at most 0.16, MAE at most 16 300 $).
+
+**Evidence:** `configs/pipeline.toml`, `src/pipeline/`, `tests/test_pipeline.py`.
+
+**Responsible:** Wissal.
+
+## D-23 – Data versioning postponed
+
+**Decision:** No data versioning tool (DVC) for now.
+
+**Reason:** The data are one 460 KB CSV that never changes. The SHA-256 fingerprint logged in every run (tag `data_version`) shows when two people do not use the same file. To reassess if the data change or grow.
+
+**Evidence:** `src/tracking/conventions.py`, `docs/reproducibility.md`.
+
+**Responsible:** Wissal (proposal), Ikram (to confirm).
+
+## D-24 – Validation gate and model states
+
+**Decision (proposed, to confirm with Ikram):** A version becomes the champion only if four checks pass: validation thresholds (RMSE-log at most 0.16, MAE at most 16 300 $), no degradation against the current champion, passing tests, and a model card that mentions its version. States are the tag `status` (candidate, validated, rejected, production, archived); the alias `champion` is the production version and `previous_champion` allows a roll back.
+
+**Reason:** The thresholds come from `docs/problem_definition.md` ("a new model replaces the old one only if it is not worse"). The alias `champion` is the one the API already loads.
+
+**Evidence:** `src/registry/`, `docs/model_lifecycle.md`, `tests/test_registry.py`, simulation `python -m src.registry.simulate`.
+
+**Responsible:** Wissal (gate, procedures, simulation), Ikram (states and aliases to confirm).
+
+## D-25 – Coverage threshold
+
+**Decision (proposed):** The CI keeps a minimum coverage of 75 %.
+
+**Reason:** The measured coverage is 88 %, so the threshold leaves a margin without blocking small changes. To raise later (80 %) once Docker and API tests are added.
+
+**Evidence:** `.github/workflows/ci.yml`.
+
+**Responsible:** Wissal and Ikram.
+
+## D-26 – API errors, structured logs and prediction journal
+
+**Decision:** The API answers with distinct codes (422 invalid or unprocessable input, 404 unknown prediction, 503 model unavailable with its reason, 500 unexpected without detail) and an `X-Request-ID` header. Logs are JSON lines with a whitelist of fields: no request content, no headers, no client address. Every prediction is appended to `logs/predictions.jsonl`; the real price is added later in `logs/actuals.jsonl` through `POST /predictions/{id}/actual`. The model, its alias and the registry address are set by environment variables.
+
+**Reason:** A client must understand what failed without receiving internal details. The journal is the data of the monitoring (error and drift). Environment variables allow one image for every environment.
+
+**Evidence:** `src/api/`, `docs/api.md`, `tests/test_api_ops.py`.
+
+**Responsible:** Wissal (Ikram: input contract and `/predict`).
+
+## D-27 – API latency objective
+
+**Decision:** Objective: 95th percentile at most 200 ms with 4 simultaneous clients, measured with `python -m src.api.benchmark`.
+
+**Reason:** About 90 % of the time of a prediction is in `model.predict`, mostly in the categorical preprocessing (pandas on one row), which is CPU-bound. The answer to a higher load is several processes (`WEB_CONCURRENCY`) on a multi-core machine, not a change of the API code.
+
+**Evidence:** `src/api/benchmark.py`, `docs/api.md`.
+
+**Responsible:** Wissal.
+
+## D-28 – Docker deployment with a registry service
+
+**Decision:** `docker-compose.yml` runs two services from one image: `mlflow` (registry, data in a named volume) and `api` (reads the alias `champion` through `MLFLOW_TRACKING_URI`). The model is not inside the image. The journal of predictions has its own volume. Settings (model, alias, log level, processes) are environment variables with defaults, in `.env.example`. Ports are bound to 127.0.0.1. There is no secret in the project.
+
+**Reason:** A model can be promoted or rolled back without rebuilding the image. Volumes keep the registry and the journal when containers are replaced. MLflow has no authentication, so it must not be reachable from the network. MLflow refuses unknown `Host` headers: `--allowed-hosts` lists the service name used by the API (tested: HTTP 403 without it).
+
+**Evidence:** `docker-compose.yml`, `Dockerfile`, `docs/deployment.md`, `src/deploy/smoke_test.py`, `tests/test_deploy.py`.
+
+**Responsible:** Wissal (composition, variables, smoke test); Ikram (Dockerfile, to confirm the changes).
+
+## D-29 – First champion and API restart
+
+**Decision:** `python -m src.registry bootstrap` makes a version the champion without the gate, only when no champion exists. Every later version goes through `validate` and `promote`. After a promotion or a roll back the API container must be restarted (`docker compose restart api`).
+
+**Reason:** In a new registry the gate has no champion to compare with and the model card cannot name a version yet. The API loads the model once at startup, for speed.
+
+**Evidence:** `src/registry/lifecycle.py` (`bootstrap_champion`), `tests/test_deploy.py`, `docs/deployment.md`.
+
+**Responsible:** Wissal.
+
+## D-30 – Changes to the Dockerfile (to validate with Ikram)
+
+**Decision (proposed):** The Dockerfile no longer copies `mlflow.db` or `notebooks/mlruns` and no longer contains a personal path. The health check calls `/health`. The folders `/app/logs` and `/mlflow-data` are created and owned by the non-root user. The `.dockerignore` excludes data, models, notebooks, tests and documentation.
+
+**Reason:** The previous Dockerfile could only be built by the person who owned `mlflow.db` (ignored by Git) and froze the model in the image, which prevents promotion and roll back without rebuilding.
+
+**Evidence:** `Dockerfile`, `.dockerignore`.
+
+**Responsible:** Wissal (proposal), Ikram (validation).
+
+## D-31 – Build and publication workflow
+
+**Decision:** `.github/workflows/build-image.yml` builds the Docker image, starts the compose services, registers a first model and runs the smoke test. On a pull request nothing is published. On a merge into `main`, or a `v*` tag, the same tested image is tagged `sha-<commit>` (and `latest`, or the version) and pushed to GitHub Container Registry. The code-quality workflow `ci.yml` is not changed, except that it also runs on `main` so that the badge shows a status.
+
+**Reason:** What is published is exactly what passed the smoke test. A pull request that breaks the image is detected before the merge. GHCR needs no extra account or password.
+
+**Evidence:** `.github/workflows/build-image.yml`, `docs/ci_cd.md`.
+
+**Responsible:** Wissal (Ikram: `ci.yml`, to confirm the push trigger).
+
+## D-32 – Scope of continuous deployment
+
+**Decision:** The delivery of the image is automatic. The deployment is manual (`docker compose`, optionally with `APP_IMAGE` set to the published image). An automatic deployment is out of scope. A model is promoted only through the validation gate, never by a code merge.
+
+**Reason:** The project has no destination server: it runs locally. A new model must pass the gate of `docs/model_lifecycle.md`, which is independent of the code.
+
+**Evidence:** `docs/ci_cd.md`, `docs/model_lifecycle.md`.
+
+**Responsible:** Wissal (proposal), Ikram (to confirm).
+
+## D-33 – Secrets in the CI
+
+**Decision:** The workflows use no secret created by the team. The publication uses the temporary `GITHUB_TOKEN`, with read-only default permissions and `packages: write` only for the publishing job. A future secret is stored in the repository secrets (Settings, Secrets and variables, Actions), used only as an action input or in a step `env`.
+
+**Reason:** No long-lived credential exists, so none can leak. GitHub masks secret values in the logs.
+
+**Evidence:** `.github/workflows/build-image.yml`, `docs/ci_cd.md`.
+
+**Responsible:** Wissal.

@@ -1,0 +1,23 @@
+# Pipeline configuration: paths, model choice, acceptance thresholds, MLflow.
+# The random seed and the model hyperparameters are NOT here: they stay in
+# src/config.py (decisions D-02 and D-18), so each value has only one place.
+
+[data]
+raw_train = "data/raw/train.csv"
+processed_dir = "data/processed"
+
+[model]
+name = "ridge"                       # linear | ridge | random_forest
+path = "models/model.joblib"
+metrics_path = "models/metrics.json"
+
+[thresholds]
+# A model that does not respect them fails the evaluation (problem_definition.md).
+max_rmse_log = 0.16                  # RMSE on log prices, validation set
+max_mae = 16300                      # 10 % of the median price (163 000 $)
+max_degradation = 0.0                # a new model may not be worse than the champion
+
+[mlflow]
+stage = "pipeline"
+register = false                     # true: register a new version of the model
+registered_model_name = "HousePricesRegression"
