@@ -34,6 +34,8 @@ mlartifacts/
 Thumbs.db
 .coverage
 
+# Generated prediction and monitoring logs
+logs/
 
 mlflow.db
 notebooks/models/
