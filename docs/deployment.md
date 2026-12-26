@@ -50,6 +50,15 @@ python -m src.deploy.smoke_test --url http://127.0.0.1:8000
 
 Arrêt brutal : `docker compose kill api` puis `docker compose up -d api`. Le modèle est rechargé depuis le registre ; le journal des prédictions est conservé (volume).
 
+## Utiliser l'image publiée (sans construire)
+La CI publie l'image sur GitHub Container Registry. Pour la lancer à la place de l'image locale :
+```powershell
+$env:APP_IMAGE = "ghcr.io/<propriétaire>/<dépôt>:latest"
+docker compose pull
+docker compose up -d --no-build
+```
+Le premier modèle s'enregistre ensuite comme dans « Premier démarrage ». Voir `docs/ci_cd.md` pour les étiquettes et l'accès au paquet.
+
 ## Problèmes fréquents
 - `docker compose` : « cannot connect to the Docker daemon » : Docker Desktop n'est pas lancé.
 - API « unhealthy » : voir `Invoke-RestMethod http://127.0.0.1:8000/health` ; le message dit si le modèle manque, si le registre est injoignable ou si la version ne se charge pas.

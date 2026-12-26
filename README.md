@@ -1,5 +1,8 @@
 # House Prices – MLOps Project
 
+[![CI](https://github.com/MoulayIkram/house-price-mlops/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MoulayIkram/house-price-mlops/actions/workflows/ci.yml)
+[![Build and publish image](https://github.com/MoulayIkram/house-price-mlops/actions/workflows/build-image.yml/badge.svg?branch=main)](https://github.com/MoulayIkram/house-price-mlops/actions/workflows/build-image.yml)
+
 ## 1. Project Overview
 
 This project aims to develop an end-to-end MLOps solution for predicting residential house sale prices using the Kaggle **House Prices – Advanced Regression Techniques** dataset.
@@ -223,6 +226,8 @@ python -m src.deploy.smoke_test
 ```
 
 See `docs/deployment.md` for the first start, the model update and the restart procedures.
+
+CI/CD: `ci.yml` checks the code on every pull request; `build-image.yml` builds the Docker image, runs the smoke test and publishes the image to `ghcr.io` when a pull request is merged into `main`. See `docs/ci_cd.md`.
 
 ## 10. Technology Stack
 

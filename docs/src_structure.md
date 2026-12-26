@@ -22,6 +22,7 @@ Each module has one responsibility. Shared constants live only in `config.py`.
 | `src/api/` | FastAPI application: input contract and prediction (Ikram); health, model info, error handling, JSON logs, prediction journal, settings and latency benchmark (Wissal) | Ikram + Wissal | done |
 | `src/deploy/` | Smoke test of a running API (local or Docker) | Wissal | done |
 | `Dockerfile`, `docker-compose.yml`, `.env.example` | Image (Ikram), two-service deployment with registry, volumes and settings (Wissal) | Ikram + Wissal | done |
+| `.github/workflows/` | `ci.yml`: code quality and tests on pull requests (Ikram). `build-image.yml`: image build, smoke test and publication to GHCR (Wissal) | Ikram + Wissal | done |
 | `tests/` | One test file per module (`test_<module>.py`) | module owner | ongoing |
 
 ## Rules

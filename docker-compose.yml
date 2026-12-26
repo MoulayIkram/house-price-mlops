@@ -4,7 +4,7 @@
 name: house-prices
 
 x-app-image: &app-image
-  image: house-prices-api:local
+  image: ${APP_IMAGE:-house-prices-api:local}
   build:
     context: .
     dockerfile: Dockerfile

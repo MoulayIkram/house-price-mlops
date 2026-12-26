@@ -172,3 +172,33 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** `Dockerfile`, `.dockerignore`.
 
 **Responsible:** Wissal (proposal), Ikram (validation).
+
+## D-31 – Build and publication workflow
+
+**Decision:** `.github/workflows/build-image.yml` builds the Docker image, starts the compose services, registers a first model and runs the smoke test. On a pull request nothing is published. On a merge into `main`, or a `v*` tag, the same tested image is tagged `sha-<commit>` (and `latest`, or the version) and pushed to GitHub Container Registry. The code-quality workflow `ci.yml` is not changed, except that it also runs on `main` so that the badge shows a status.
+
+**Reason:** What is published is exactly what passed the smoke test. A pull request that breaks the image is detected before the merge. GHCR needs no extra account or password.
+
+**Evidence:** `.github/workflows/build-image.yml`, `docs/ci_cd.md`.
+
+**Responsible:** Wissal (Ikram: `ci.yml`, to confirm the push trigger).
+
+## D-32 – Scope of continuous deployment
+
+**Decision:** The delivery of the image is automatic. The deployment is manual (`docker compose`, optionally with `APP_IMAGE` set to the published image). An automatic deployment is out of scope. A model is promoted only through the validation gate, never by a code merge.
+
+**Reason:** The project has no destination server: it runs locally. A new model must pass the gate of `docs/model_lifecycle.md`, which is independent of the code.
+
+**Evidence:** `docs/ci_cd.md`, `docs/model_lifecycle.md`.
+
+**Responsible:** Wissal (proposal), Ikram (to confirm).
+
+## D-33 – Secrets in the CI
+
+**Decision:** The workflows use no secret created by the team. The publication uses the temporary `GITHUB_TOKEN`, with read-only default permissions and `packages: write` only for the publishing job. A future secret is stored in the repository secrets (Settings, Secrets and variables, Actions), used only as an action input or in a step `env`.
+
+**Reason:** No long-lived credential exists, so none can leak. GitHub masks secret values in the logs.
+
+**Evidence:** `.github/workflows/build-image.yml`, `docs/ci_cd.md`.
+
+**Responsible:** Wissal.
