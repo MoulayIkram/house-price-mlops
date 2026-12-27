@@ -163,3 +163,15 @@ MLFLOW_TRACKING_URI = os.environ.get(
 )
 MLFLOW_EXPERIMENT = "House Prices Regression"
 PROVISIONAL_FEATURES = ["HasBasement", "IsRemodeled"]  # decision D-17: to reassess
+
+
+# --- Monitoring: data drift ---
+# Only the fields every client must send are monitored: the other fields of the
+# API are filled with default values, which would look like a drift.
+DRIFT_NUMERIC_FEATURES = ["GrLivArea", "YearBuilt"]
+DRIFT_CATEGORICAL_FEATURES = ["OverallQual", "Neighborhood"]  # OverallQual: 10 levels
+DRIFT_MIN_WINDOW = 100  # fewer recent predictions: no verdict
+DRIFT_PSI_WARNING = 0.10
+DRIFT_PSI_ALERT = 0.25
+DRIFT_P_WARNING = 0.01  # Kolmogorov-Smirnov and chi-square p-values
+DRIFT_P_ALERT = 0.001

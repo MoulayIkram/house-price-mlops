@@ -202,3 +202,32 @@ Chaque décision importante est notée avec sa raison et l'endroit où on peut l
 **Evidence:** `.github/workflows/build-image.yml`, `docs/ci_cd.md`.
 
 **Responsible:** Wissal.
+## D-34 – Data drift monitoring: variables, measures and thresholds
+
+**Decision:** The drift of the four fields every client must send is monitored (GrLivArea and YearBuilt as numeric variables: PSI and Kolmogorov-Smirnov; OverallQual and Neighborhood as categorical variables: chi-square). PSI warns at 0.10 and alerts at 0.25; p-values warn below 0.01 and alert below 0.001. Below 100 recent predictions there is no verdict; 200 are recommended. The thresholds are in `src/config.py`.
+
+**Reason:** The other API fields are filled with default values and would look like a drift. A simulation of 200 windows per scenario (`src/monitoring/drift_simulate.py`) gives 0.5 % (100 predictions) and 2.5 % (200) of false alerts on unchanged data, and 93.5 % to 100 % of alerts on every simulated drift (more than 99 % with 200 predictions).
+
+**Evidence:** `src/monitoring/drift.py`, `docs/monitoring.md`, `tests/test_drift.py`.
+
+**Responsible:** Wissal.
+
+## D-35 – The drift reference is stored with the model
+
+**Decision:** The pipeline logs the monitored columns of the training inputs as the artifact `reference/reference.csv` of the MLflow run that produces the model. The report reads the reference of the current champion through its run. A reference file can be given instead (`--reference-file`).
+
+**Reason:** Each version keeps its own reference; promotion and roll back select the right one without extra step. A version registered before this decision has no reference and must be registered again.
+
+**Evidence:** `src/monitoring/drift_reference.py`, `src/pipeline/steps.py`, `tests/test_drift.py`.
+
+**Responsible:** Wissal.
+
+## D-36 – Reaction to a drift alert
+
+**Decision:** An alert never triggers a retraining by itself. A person checks the cause (data incident or real change) and the error of the model; a retraining goes through the validation gate, then the promotion and the restart of the API (`docs/monitoring.md`).
+
+**Reason:** A drift is not a loss of accuracy: it can be a client mistake. Retraining on bad data would make the model worse. The gate keeps the control on the production model.
+
+**Evidence:** `docs/monitoring.md`, `docs/model_lifecycle.md`.
+
+**Responsible:** Wissal and Ikram.

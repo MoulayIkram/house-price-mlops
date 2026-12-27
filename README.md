@@ -229,6 +229,14 @@ See `docs/deployment.md` for the first start, the model update and the restart p
 
 CI/CD: `ci.yml` checks the code on every pull request; `build-image.yml` builds the Docker image, runs the smoke test and publishes the image to `ghcr.io` when a pull request is merged into `main`. See `docs/ci_cd.md`.
 
+Monitoring (data drift on the recent predictions of the API):
+
+```bash
+docker compose exec api python -m src.monitoring.drift_report --last 200
+```
+
+See `docs/monitoring.md` (thresholds, reaction procedure), `docs/architecture.md` and `docs/operations_guide.md`.
+
 ## 10. Technology Stack
 
 - Python

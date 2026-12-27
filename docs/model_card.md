@@ -38,7 +38,7 @@ La MAE de validation représente environ 8,6 % du prix médian de validation (16
 
 ## Risques
 - Utilisation comme expertise immobilière alors que l'erreur typique est d'environ 14 000 $ et peut dépasser 40 000 $.
-- Dérive des données : si les maisons soumises s'éloignent de celles d'Ames 2006-2010, la précision se dégradera sans signal visible avant le monitoring (Lot 14).
+- Dérive des données : si les maisons soumises s'éloignent de celles d'Ames 2006-2010, la précision se dégradera. Cette dérive est détectée par `python -m src.monitoring.drift_report` ; seuils et procédure dans `docs/monitoring.md`.
 - Biais vers la moyenne : les extrêmes du marché sont mal estimés.
 
 ## Mise à jour

@@ -14,6 +14,7 @@ from src.evaluation.cv import _predict_prices
 from src.evaluation.metrics import evaluate
 from src.models.candidates import build_candidate
 from src.models.pipeline import load_pipeline, save_pipeline
+from src.monitoring import drift_reference
 from src.tracking import artifacts, conventions
 
 TRAIN_FILE = "train_prepared.csv"
@@ -100,6 +101,7 @@ def _track(settings, author, model, report):
         mlflow.log_metric("thresholds_passed", float(report["passed"]))
         mlflow.log_dict(settings.as_log_dict(), "config/pipeline_settings.json")
         mlflow.log_dict(report, "evaluation/report.json")
+        drift_reference.log_reference(X_train)
 
         extra = {}
         if settings.register:

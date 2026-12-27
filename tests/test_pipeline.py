@@ -271,3 +271,21 @@ def test_cli_returns_one_when_thresholds_fail(tmp_path):
     path = str(write_config(tmp_path, max_rmse_log=0.01))
 
     assert main(["--config", path, "all", "--author", "tester", "--no-track"]) == 1
+
+
+def test_tracked_run_stores_the_drift_reference(mlflow_sandbox):
+    settings = load_settings(write_config(mlflow_sandbox))
+
+    report = steps.run_all(settings, author="tester", track=True)
+    path = mlflow.artifacts.download_artifacts(
+        run_id=report["run_id"], artifact_path="reference/reference.csv"
+    )
+    stored = pd.read_csv(path, keep_default_na=False)
+
+    assert list(stored.columns) == [
+        "GrLivArea",
+        "YearBuilt",
+        "OverallQual",
+        "Neighborhood",
+    ]
+    assert len(stored) == 1166
